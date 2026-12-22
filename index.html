@@ -248,6 +248,20 @@ body { -webkit-text-size-adjust: 100%; }
 #run .animal:hover { background: var(--track); } #run .animal canvas { height: 38px; image-rendering: pixelated; } #run small { font-size: 13px; }
 @media (max-width: 560px) { #run.open { left: 16px; flex-wrap: wrap; } #run.open span { width: 100%; text-align: center; } }
 @media (max-width: 560px) { .games { grid-template-columns: 1fr 1fr; gap: 12px; } .stats .time { font-size: 24px; } .stats { padding-inline: 12px 10px; } .stats .rate b { font-size: 17px; } .stats .rate small { margin-left: 3px; } main, .top { padding-inline: 16px; } .sync { margin: 0 auto 0 -10px; } }
+.banner .chip { margin-left: 14px; color: var(--ink); }
+.banner:has(.chip) { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 0; }
+.own #sort { display: none; }
+details.empty { margin: 16px 0; padding: 16px 24px; } details.empty summary { min-height: 32px; line-height: 32px; cursor: pointer; font-weight: 600; }
+#p-paste { display: block; width: 100%; margin: 0 0 14px; padding: 12px 16px; font: inherit; font-size: 16px; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: var(--round); resize: vertical; }
+.go:disabled { opacity: .5; cursor: default; }
+.owned-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-top: 16px; }
+.owned { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 8px 16px 8px 8px; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: var(--round); cursor: pointer; }
+.owned .thumb { flex: none; display: grid; place-items: center; width: 104px; aspect-ratio: 460 / 215; overflow: hidden; border-radius: calc(var(--round) * .6); background: var(--chip); }
+.owned img { width: 100%; height: 100%; object-fit: cover; }
+.owned span { flex: 1; overflow-wrap: anywhere; }
+.owned::after { content: "+"; flex: none; width: 28px; height: 28px; line-height: 26px; text-align: center; font-weight: 700; border: 1px solid var(--line); border-radius: 50%; }
+.owned[aria-pressed="true"] { border-color: var(--accent); }
+.owned[aria-pressed="true"]::after { content: "✓"; color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
 #setup input { flex: 1 1 14rem; min-width: 0; min-height: 44px; padding: 0 18px; font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 999px; }
 </style>
 </head>
@@ -288,6 +302,32 @@ body { -webkit-text-size-adjust: 100%; }
       <p class="note">金鑰只存在這台 Mac 的鑰匙圈，不會寫進網頁。整個過程不需要 Steam 密碼。</p>
       <div class="quiz-acts"><button class="go" id="setup-quiz" type="button">先做小測驗，看看適合什麼類型</button><button class="chip" id="try-sample">先用範例資料看看</button></div>
     </div>
+  </section>
+
+  <section id="picker" hidden>
+    <div class="edit-bar">
+      <div><h1>加入你的遊戲</h1><p>點一下加入，再點一下移除。只存在這個瀏覽器，不會傳給任何人。</p></div>
+      <b id="p-count" aria-live="polite"></b>
+      <button class="go" id="p-done" type="button">完成</button>
+    </div>
+    <div class="filters">
+      <input type="search" id="p-q" placeholder="搜尋遊戲，中文或英文" aria-label="搜尋要加入的遊戲" autocomplete="off">
+      <button class="chip" id="p-demo" type="button">看示範</button>
+      <button class="chip" id="p-clear" type="button" hidden>全部移除</button>
+    </div>
+    <details class="empty">
+      <summary>一次帶入整個 Steam 遊戲庫</summary>
+      <ol>
+        <li>在這個瀏覽器<a class="link" href="https://store.steampowered.com/login/" target="_blank" rel="noopener noreferrer">登入 Steam 商店</a>。用電腦會比較方便。</li>
+        <li>打開<a class="link" href="https://store.steampowered.com/dynamicstore/userdata/" target="_blank" rel="noopener noreferrer">你的 Steam 帳號資料</a>，會看到一整頁文字和數字。全選並複製。</li>
+        <li>貼到下面，按「帶入」。</li>
+      </ol>
+      <p class="note">這個網頁只讀出遊戲編號，也不會把貼上的內容傳出去。那一頁是 Steam 商店自己使用的，沒有正式說明，以後可能會改變。</p>
+      <textarea id="p-paste" rows="3" aria-label="貼上 Steam 的內容" autocomplete="off" spellcheck="false"></textarea>
+      <button class="go" id="p-import" type="button">帶入</button>
+    </details>
+    <p id="p-note" role="status"></p>
+    <div class="owned-list" id="p-rows"></div>
   </section>
 
   <section id="today" hidden>
@@ -498,9 +538,20 @@ function sampleData() {
     id: -1 - i, name, minutes, last: ago === null ? null : now - ago * DAY, done: done ?? undefined, total: total ?? undefined, tags, image: null, poster: null })) };
 }
 
+// ── 放在 GitHub 上的網頁 ──
+// 網頁本身沒有任何個人資料。私人連結 # 後面是「Drive 程式的代號.鑰匙」，瀏覽器不會把這段送給 GitHub。
+const HOSTED = Boolean(window.STEAM_HOSTED);
+const readLink = text => { const m = /([A-Za-z0-9_-]{20,200})\.([0-9a-f]{64})/.exec(text ?? ""); return m && { url: `https://script.google.com/macros/s/${m[1]}/exec`, key: m[2], text: m[0] }; };
+const keep = (name, value) => { try { value === null ? localStorage.removeItem(name) : localStorage.setItem(name, value); } catch {} };
+const kept = name => { try { return localStorage.getItem(name); } catch { return null; } };
+// 訪客：沒有私人連結的人，或網址有 ?demo。只能用範例或自己加入的遊戲，不會連到任何人的 Google Drive。
+// 訪客的標記和測驗另外存，不會跟私人連結的混在一起，所以也不會被同步出去
+const GUEST = HOSTED && (new URLSearchParams(location.search).has("demo") || (!location.hash && !readLink(kept("backlog-link"))));
+const slot = name => GUEST ? `guest-${name}` : name;
+
 // ── 使用者自己的標記（只存在瀏覽器）──────────────────────
 let marks = {};
-try { marks = JSON.parse(localStorage.getItem("backlog-marks")) ?? {}; } catch {}
+try { marks = JSON.parse(localStorage.getItem(slot("backlog-marks"))) ?? {}; } catch {}
 function mark(id, field, value) {
   const m = { ...marks[id], [field]: value, at: Date.now() };   // at：什麼時候改的，Mac 和 iPhone 同步時留比較新的
   if (!value) delete m[field];
@@ -509,15 +560,19 @@ function mark(id, field, value) {
   clearTimeout(markTimer);
   markTimer = setTimeout(syncMarks, 1200);
 }
-const saveMarks = () => { try { localStorage.setItem("backlog-marks", JSON.stringify(marks)); } catch {} };
+const saveMarks = () => { if (GUEST && data?.kind === "demo") return; try { localStorage.setItem(slot("backlog-marks"), JSON.stringify(marks)); } catch {} };
 
 // ── iPhone 版 ──
-// 放在 GitHub 上的網頁本身沒有任何個人資料。私人連結 # 後面是「Drive 程式的代號.鑰匙」，瀏覽器不會把這段送給 GitHub。
-const HOSTED = Boolean(window.STEAM_HOSTED);
-const readLink = text => { const m = /([A-Za-z0-9_-]{20,200})\.([0-9a-f]{64})/.exec(text ?? ""); return m && { url: `https://script.google.com/macros/s/${m[1]}/exec`, key: m[2], text: m[0] }; };
-const keep = (name, value) => { try { value === null ? localStorage.removeItem(name) : localStorage.setItem(name, value); } catch {} };
-const kept = name => { try { return localStorage.getItem(name); } catch { return null; } };
-const drive = () => HOSTED ? readLink(location.hash) ?? readLink(kept("backlog-link")) : window.STEAM_PHONE ?? null;
+// 示範用的遊戲庫，時數和成就都是編的。編號、小時、幾天前玩過、成就完成、成就總數
+const DEMO = [
+  [413150, 86, 3, 24, 49], [1145360, 41, 12, 30, 49], [620, 14, 420, 38, 51], [292030, 63, 210, 31, 78], [646570, 58, 6, 22, 46],
+  [367520, 27, 95, 26, 63], [632470, 0, null, 0, 45], [427520, 112, 30, 21, 34], [264710, 19, 250, 9, 17], [753640, 0, null, 0, 31],
+  [2379780, 33, 1, 14, 31], [1868140, 9, 40, 11, 43], [255710, 47, 300, 40, 122], [590380, 6, 500, 12, 55], [739630, 21, 18, 20, 54],
+  [424840, 5, 700, 9, 14], [1426210, 12, 60, 14, 20], [728880, 8, 150, 6, 38], [1551360, 38, 25, 44, 134], [1794680, 24, 9, 150, 243],
+  [105600, 74, 330, 60, 115], [1055540, 2, 200, 12, 18], [1135690, 4, 160, 26, 26], [1455840, 11, 75, 13, 24], [1245620, 52, 15, 24, 42],
+  [653530, 0, null, 0, 15], [501300, 3, 640, 9, 9], [1092790, 7, 110, 10, 23], [1290000, 16, 50, 19, 41], [57300, 0, null, 0, 0],
+];
+const drive = () => GUEST ? null : HOSTED ? readLink(location.hash) ?? readLink(kept("backlog-link")) : window.STEAM_PHONE ?? null;
 let driveDown = false;
 async function askDrive(link, body) {   // 用純文字送出，瀏覽器才不會先送 Google 不支援的預檢請求
   const res = await fetch(link.url, { method: "POST", credentials: "omit", body: JSON.stringify({ action: "sync", key: link.key, ...body }) });
@@ -555,11 +610,104 @@ function askForLink(title, text) {
   document.querySelector("nav").hidden = true;
   const input = el("input", { type: "text", autocomplete: "off", spellcheck: false, placeholder: "貼上私人連結", ariaLabel: "私人連結" });
   const form = el("form", { className: "quiz-acts" }, input, el("button", { className: "go", textContent: "開啟" }));
-  form.addEventListener("submit", e => { e.preventDefault(); const link = readLink(input.value); if (link) { history.replaceState(null, "", `#${link.text}`); location.reload(); } else input.select(); });
-  $("setup").replaceChildren(el("h1", { textContent: title }), el("div", { className: "empty" }, el("p", { textContent: text }), form));
-  for (const v of ["setup", "today", "quiz", "library"]) $(v).hidden = v !== "setup";
+  form.addEventListener("submit", e => { e.preventDefault(); const link = readLink(input.value); if (link) { history.replaceState(null, "", `${location.pathname}#${link.text}`); location.reload(); } else input.select(); });
+  $("setup").replaceChildren(el("h1", { textContent: title }), el("div", { className: "empty" }, el("p", { textContent: text }), form,
+    el("p", {}, el("a", { className: "link", href: "?demo", textContent: "沒有私人連結，看公開版" }))));
+  for (const v of ["setup", "picker", "today", "quiz", "library"]) $(v).hidden = v !== "setup";
 }
+// ── 公開版 ──
+const GUEST_GAMES = "guest-games";
+let ownIds = [];
+if (GUEST) try { ownIds = (JSON.parse(kept(GUEST_GAMES)) ?? []).filter(Number.isInteger); } catch {}
+let catalog;   // 編號 → 遊戲。清單有八千款左右，要用時才下載
+async function loadCatalog() {
+  if (catalog) return true;
+  if (!window.STEAM_CATALOG) await loadFile("data/catalog.js");
+  if (!window.STEAM_CATALOG) return false;
+  const art = (id, path, file) => `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${id}/${path.includes(".") ? path : path ? `${path}/${file}` : file}`;
+  catalog = new Map(STEAM_CATALOG.games.map(([id, name, english, tags, poster, image]) => [id, {
+    id, name, find: `${name} ${english || ""}`.toLowerCase(), tags, minutes: 0, last: null,
+    poster: art(id, poster, "library_600x900.jpg"), image: art(id, image, "header.jpg") }]));
+  return true;
+}
+function guestData(kind) {
+  const base = { kind, syncedAt: null, sample: false, tagNames: new Map([...STEAM_TAGS, ...STEAM_CATALOG.tags]) }, now = Date.now() / 1000;
+  if (kind === "own") return { ...base, games: ownIds.map(id => catalog.get(id)).filter(Boolean) };
+  return { ...base, games: DEMO.filter(([id]) => catalog.has(id)).map(([id, played, days, done, total]) =>
+    ({ ...catalog.get(id), minutes: played * 60, last: days === null ? null : now - days * DAY, done, total })) };
+}
+async function openGuest(kind) {
+  if (!await loadCatalog()) return landing("讀不到遊戲清單，請確認網路後再試一次。");
+  const d = guestData(kind);
+  if (!d.games.length) return openPicker();
+  marks = {};
+  if (kind === "own") try { marks = JSON.parse(kept(slot("backlog-marks"))) ?? {}; } catch {}
+  document.body.classList.toggle("own", kind === "own");
+  picked = new Set(); offset = 0;
+  $("banner").replaceChildren(...kind === "demo" ? ["這是示範，遊戲庫和時數都是編出來的", action("chip", "改用我的遊戲", openPicker)] : []);
+  start(d);
+}
+const action = (className, textContent, onClick) => { const b = el("button", { type: "button", className, textContent }); b.addEventListener("click", onClick); return b; };
+function landing(trouble) {
+  document.querySelector("nav").hidden = true;
+  $("banner").hidden = true;
+  $("setup").replaceChildren(el("h1", { textContent: "從你的 Steam 遊戲裡，挑一款今天玩的" }), el("div", { className: "empty" },
+    el("p", { textContent: "回答幾個小問題，就會推薦適合今天的時間和心情的遊戲。不用登入，也不用註冊。" }),
+    trouble ? el("p", {}, el("b", { textContent: trouble })) : null,
+    el("div", { className: "quiz-acts" }, action("go", "加入我的遊戲", openPicker), action("chip", "先看示範", () => openGuest("demo")),
+      action("link", "我有私人連結", () => askForLink("用私人連結打開", "請把完整的私人連結貼在這裡。")))));
+  $("setup").append(el("p", { className: "note", textContent: "遊戲名稱、類型和圖片來自 Steam 商店。這個網頁跟 Valve 沒有關係。" }));
+  show("setup");
+}
+async function openPicker() {
+  if (!await loadCatalog()) return landing("讀不到遊戲清單，請確認網路後再試一次。");
+  $("banner").hidden = true;
+  document.querySelector("nav").hidden = true;
+  $("p-q").value = ""; $("p-note").textContent = ""; $("sync").textContent = "";
+  renderPicker();
+  show("picker");
+  scrollTo(0, 0);
+}
+// 沒有搜尋時，先列已經加入的，再列熱門的
+function renderPicker() {
+  const own = new Set(ownIds), words = $("p-q").value.toLowerCase().split(/\s+/).filter(Boolean), all = [...catalog.values()];
+  const list = words.length ? all.filter(g => words.every(w => g.find.includes(w))).slice(0, 60)
+    : [...ownIds.map(id => catalog.get(id)).filter(Boolean), ...all.filter(g => !own.has(g.id)).slice(0, 40)];
+  $("p-count").textContent = own.size ? `已加入 ${own.size} 款` : "還沒加入遊戲";
+  $("p-done").disabled = !own.size;
+  $("p-clear").hidden = !own.size;
+  $("p-rows").replaceChildren(...list.map(g => {
+    const b = el("button", { type: "button", className: "owned" }, picture(g, "thumb", [g.image]), el("span", { textContent: g.name }));
+    b.setAttribute("aria-pressed", own.has(g.id));
+    b.addEventListener("click", () => {
+      const has = ownIds.includes(g.id);
+      saveOwn(has ? ownIds.filter(id => id !== g.id) : [...ownIds, g.id]);
+      b.setAttribute("aria-pressed", !has);
+    });
+    return b;
+  }));
+  if (!list.length) $("p-rows").append(el("p", { className: "note", textContent: "清單裡找不到這個名稱。清單只有評論數較多的遊戲，也可以試試英文名稱。" }));
+}
+function saveOwn(ids) {
+  ownIds = ids;
+  keep(GUEST_GAMES, JSON.stringify(ids));
+  $("p-count").textContent = ids.length ? `已加入 ${ids.length} 款` : "還沒加入遊戲";
+  $("p-done").disabled = !ids.length;
+  $("p-clear").hidden = !ids.length;
+}
+// 訪客自己從 Steam 複製的文字，只在這個瀏覽器裡處理
+function importOwned() {
+  const list = /"rgOwnedApps"\s*:\s*\[([\d,\s]*)\]/.exec($("p-paste").value)?.[1].match(/\d+/g)?.map(Number);
+  if (!list) return void ($("p-note").textContent = $("p-paste").value.includes("rgOwnedApps") ? "裡面沒有遊戲。請先在同一個瀏覽器登入 Steam 商店，再重新整理那一頁。" : "看不懂貼上的內容。請確認有全選那一頁的文字再複製。");
+  const found = list.filter(id => catalog.has(id)), before = ownIds.length;
+  saveOwn([...new Set([...ownIds, ...found])]);
+  $("p-paste").value = ""; $("p-q").value = "";
+  renderPicker();
+  $("p-note").textContent = `帶入了 ${ownIds.length - before} 款遊戲。${list.length > found.length ? `另外 ${list.length - found.length} 個項目不在清單裡，可能是 DLC、工具或比較少人玩的遊戲。` : ""}`;
+}
+
 async function openHosted() {
+  if (GUEST) return ownIds.length ? openGuest("own") : landing();
   const link = drive();
   if (!link) return askForLink("這個網頁需要私人連結", "請用 iPhone 相機掃描 Mac 上的 QR code，或把完整的私人連結貼在這裡。");
   try { window.STEAM_RAW = JSON.parse(kept("backlog-cache")) ?? undefined; } catch {}
@@ -583,10 +731,10 @@ const shownGames = () => data.games.filter(g => !isHidden(g));   // 隱藏的遊
 // ── 今天的測驗和頁面風格 ──────────────────────────────
 // day：哪一天做過（或跳過）測驗；theme：目前風格；tags：今天測出來的類型
 let today = {};
-try { today = JSON.parse(localStorage.getItem("backlog-today")) ?? {}; } catch {}
+try { today = JSON.parse(localStorage.getItem(slot("backlog-today"))) ?? {}; } catch {}
 function remember(change) {
   today = { ...today, ...change };
-  try { localStorage.setItem("backlog-today", JSON.stringify(today)); } catch {}
+  try { localStorage.setItem(slot("backlog-today"), JSON.stringify(today)); } catch {}
 }
 const dayKey = () => new Date().toLocaleDateString("sv");   // 這台電腦的日期，例如 2026-12-22
 
@@ -707,7 +855,7 @@ function recommend(time, picked) {
       why.push(`${marks[g.id]?.length ? "你標記" : "估計"}一次適合玩 ${lengthText(len)}`);
     }
     if (g.total && g.done / g.total >= .6) { score += 14; why.push(`成就 ${g.done}/${g.total}，快收尾了`); }
-    if (status === "new") { score += 12; why.push("買了還沒玩過"); }
+    if (status === "new") { score += 12; if (data.kind !== "own") why.push("買了還沒玩過"); }
     else if (status === "idle") { score += 8; why.push(`玩了 ${hours(g.minutes)}，${ago(g.last)}就停了`); }
     else if (g.minutes) { score += g.last ? 14 : 10; why.push(`已經玩了 ${hours(g.minutes)}${g.last ? `，上次是${ago(g.last)}` : ""}`); }
     return { g, score, why };
@@ -857,6 +1005,8 @@ function renderToday() {
 const isFinished = g => ["full", "done"].includes(statusOf(g));
 function renderHero() {
   const games = shownGames();
+  if (data.kind === "own") return $("hero").replaceChildren(el("h1", { textContent: "你加入了" }), el("div", { className: "huge", textContent: games.length.toLocaleString("zh-TW") }),
+    el("h1", { textContent: "款遊戲" }), el("ul", { className: "facts" }, el("li", { textContent: `${games.filter(isFinished).length} 款已破關` })));
   const total = Math.round(games.reduce((s, g) => s + g.minutes, 0) / 60);
   const played = games.filter(g => g.minutes).length;
   $("hero").replaceChildren(
@@ -876,6 +1026,10 @@ function gameCard(g, rank) {
     fill.style.width = `${pct}%`;
     rate.append(el("span", { className: "bar" }, fill), el("b", { textContent: `${pct}%` }), el("small", { textContent: "成就完成率" }));
   } else rate.append(el("small", { style: "margin:0", textContent: g.total === 0 ? "這款沒有成就" : m ? (data.achievementsHidden ? "成就未公開" : "成就無資料") : "還沒開始" }));
+  if (data.kind === "own") {   // 訪客自己加入的遊戲沒有時數，改放類型
+    time.hidden = true;
+    rate.replaceChildren(el("small", { style: "margin:0", textContent: g.tags.filter(t => !NOT_GENRE.has(t) && data.tagNames.has(t)).slice(0, 2).map(t => data.tagNames.get(t)).join("、") }));
+  }
   const status = statusOf(g);
   const card = el("button", { className: `game${rank === 1 ? " first" : ""}`, type: "button" },
     picture(g, "poster", [g.poster, g.image].filter(Boolean)),
@@ -903,7 +1057,7 @@ function renderEditBar() {
   const hidden = data.games.filter(isHidden).length, idle = data.games.filter(g => isIdleGame(g) && !isHidden(g)).length;
   $("hero").parentElement.hidden = editing;
   $("edit").hidden = editing;
-  $("edit").textContent = hidden ? `編輯遊戲庫（已隱藏 ${hidden} 款）` : "編輯遊戲庫";
+  $("edit").textContent = data.kind === "own" ? "加入或移除遊戲" : hidden ? `編輯遊戲庫（已隱藏 ${hidden} 款）` : "編輯遊戲庫";
   $("edit-bar").hidden = !editing;
   $("edit-count").textContent = `已隱藏 ${hidden} 款`;
   $("hide-idle").textContent = idle ? `隱藏全部掛機類（${idle} 款）` : data.games.some(g => g.tags.length) ? "沒有其他掛機類遊戲" : "還沒讀到類型，找不出掛機類";
@@ -916,8 +1070,8 @@ function openDetail(g) {
     $(id).onchange = () => mark(g.id, field, field === "length" ? Number($(id).value) : $(id).value);
   };
   $("d-name").textContent = g.name;
-  $("d-info").textContent = [g.minutes ? `玩了 ${hours(g.minutes)}` : "還沒玩過", g.last ? `上次是 ${ago(g.last)}` : null, g.total ? `成就 ${g.done}/${g.total}` : null].filter(Boolean).join("，");
-  fill("d-status", [["", `自動：${STATUS[autoStatus(g)]}`], ["playing", STATUS.playing], ["done", STATUS.done], ["dropped", STATUS.dropped]], marks[g.id]?.status ?? "", "status");
+  $("d-info").textContent = data.kind === "own" ? g.tags.slice(0, 5).map(t => data.tagNames.get(t)).filter(Boolean).join("、") : [g.minutes ? `玩了 ${hours(g.minutes)}` : "還沒玩過", g.last ? `上次是 ${ago(g.last)}` : null, g.total ? `成就 ${g.done}/${g.total}` : null].filter(Boolean).join("，");
+  fill("d-status", [["", data.kind === "own" ? "還沒玩完" : `自動：${STATUS[autoStatus(g)]}`], ["playing", STATUS.playing], ["done", STATUS.done], ["dropped", STATUS.dropped]], marks[g.id]?.status ?? "", "status");
   fill("d-length", [["", `估計：${lengthText(autoLength(g))}`], ...Object.entries(LENGTHS)], marks[g.id]?.length ?? "", "length");
   $("d-open").hidden = data.sample;
   $("d-open").href = steamLink(g.id);
@@ -941,7 +1095,7 @@ function show(view) {
   if (data && view !== "quiz" && today.day !== dayKey()) remember({ day: dayKey(), tags: [] });   // 沒做完就離開，今天不再問
   document.body.classList.toggle("replay", view === "library");
   glow.use(view === "library" ? "library" : "main");
-  for (const v of ["setup", "today", "quiz", "library"]) $(v).hidden = v !== view;
+  for (const v of ["setup", "picker", "today", "quiz", "library"]) $(v).hidden = v !== view;
   for (const b of document.querySelectorAll("nav button")) b.dataset.view === view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
   paintOmen();   // 頁面開著過夜，換頁時也會換成當天的句子
   if (fresh && ["today", "library"].includes(view)) { data = fromSteam(fresh); fresh = null; paintSync(); }
@@ -955,9 +1109,10 @@ const SYNC_ERRORS = {
   key: "Steam 不接受金鑰，請重新設定", keychain: "讀不到鑰匙圈裡的金鑰", write: "資料檔寫不進去",
 };
 function paintSync() {
+  if (GUEST) return void ($("sync").textContent = data.kind === "demo" ? "示範資料" : `我的遊戲，${data.games.length} 款`);
   if (data.sample) return void ($("sync").textContent = "尚未連結 Steam");
   const at = new Date(data.syncedAt * 1000).toLocaleString("zh-TW", { dateStyle: "medium", timeStyle: "short" }), status = window.STEAM_STATUS;
-  const trouble = driveDown && HOSTED ? "，現在連不上 Google Drive" : !window.STEAM_AUTO && !HOSTED ? "" : !status ? "，讀不到自動更新的結果"
+  const trouble = driveDown && HOSTED ? "，現在連不上 Google Drive" : !window.STEAM_AUTO && !HOSTED ? "" : !status ? elsewhere() ? "，不是最新的。請改用「打開今天玩什麼.command」" : "，讀不到自動更新的結果"
     : !status.ok && status.at > data.syncedAt ? `，之後的自動更新沒有成功：${SYNC_ERRORS[status.code] ?? "原因不明"}`
     : Date.now() / 1000 - Math.max(status.at, data.syncedAt) > 2 * DAY ? "，自動更新超過兩天沒有執行"
     : status.phone === 0 && !HOSTED ? "，Google Drive 沒有更新成功" : "";
@@ -965,16 +1120,20 @@ function paintSync() {
   $("sync").textContent = `${at} 更新${trouble}${hidden}`;
 }
 
-// 開啟每天自動更新後，資料放在另一個資料夾，位置寫在 data/auto.js
+// 開啟每天自動更新後，要看的是更新程式做好的 page.html：資料已經寫在裡面，旁邊的 data/ 有更新的就再讀進來。
+// 直接打開資料夾裡的 index.html 時，資料在別的資料夾（位置寫在 data/auto.js），Safari 不讓網頁讀
+const elsewhere = () => window.STEAM_AUTO?.startsWith("file:");
+const openedAt = Date.now();
+let readable = true;
 const loadFile = url => new Promise(done => {
   const s = el("script", { src: url });
-  s.onload = s.onerror = () => { s.remove(); done(); };
+  s.onload = s.onerror = e => { s.remove(); done(e.type === "load"); };
   document.head.append(s);
 });
 async function readLatest() {   // 傳回比畫面上更新的資料，沒有就傳回 null
   if (!window.STEAM_AUTO) return null;
   const stamp = `?${Date.now()}`, shown = window.STEAM_RAW;
-  await loadFile(`${window.STEAM_AUTO}status.js${stamp}`);
+  readable = await loadFile(`${window.STEAM_AUTO}status.js${stamp}`);
   if (shown && data && !data.sample && !(window.STEAM_STATUS?.ok && window.STEAM_STATUS.at > data.syncedAt + 5)) return null;
   await loadFile(`${window.STEAM_AUTO}steam-data.js${stamp}`);
   if (shown && !(window.STEAM_RAW.syncedAt > shown.syncedAt)) window.STEAM_RAW = shown;
@@ -982,9 +1141,13 @@ async function readLatest() {   // 傳回比畫面上更新的資料，沒有就
 }
 // 網頁一直開著時，切回來或每隔 10 分鐘看一次有沒有新資料。正在測驗、編輯、打字、看遊戲細節或玩小遊戲時先不動
 let fresh = null, checking = false, redraw = false;
-function showChanges() {
+function idleView() {
   const at = document.activeElement, view = ["today", "library"].find(v => !$(v).hidden);
-  if (!data || !(fresh || redraw) || !view || editing || $("detail").open || life.busy() || at?.matches("input, select, #rows *, #picks *, #genres *")) return;
+  return editing || $("detail").open || life.busy() || at?.matches("input, select, #rows *, #picks *, #genres *") ? undefined : view;
+}
+function showChanges() {
+  const view = idleView();
+  if (!data || !(fresh || redraw) || !view) return;
   if (fresh) data = fromSteam(fresh);
   fresh = null;
   redraw = false;
@@ -993,11 +1156,13 @@ function showChanges() {
   view === "today" ? renderToday() : renderLibrary();
 }
 async function refresh() {
-  if (!data || data.sample || document.hidden || checking) return;
+  if (!data || data.sample || GUEST || document.hidden || checking) return;
   checking = true;
   if (HOSTED) await syncMarks();
   else { syncMarks(); fresh = await readLatest() ?? fresh; }
   checking = false;
+  // 讀不到旁邊的檔案時，隔半小時以上才重新載入整頁，換成更新程式做的新版
+  if (!HOSTED && !readable && !elsewhere() && Date.now() - openedAt > 18e5 && Date.now() / 1000 - data.syncedAt > DAY / 2 && idleView()) return location.reload();
   showChanges();
   paintSync();
 }
@@ -1005,7 +1170,7 @@ async function refresh() {
 function start(d) {
   data = d;
   document.querySelector("nav").hidden = false;
-  $("banner").hidden = !d.sample;
+  $("banner").hidden = !d.sample && d.kind !== "demo";
   paintSync();
   if (today.day !== dayKey()) return show("quiz");   // 每天第一次打開，先做小測驗
   const counts = genreCounts();
@@ -1031,7 +1196,13 @@ $("try-sample").addEventListener("click", () => start(sampleData()));
 $("q").addEventListener("input", renderLibrary);
 $("f-status").addEventListener("change", renderLibrary);
 $("sort").addEventListener("change", renderLibrary);
-$("edit").addEventListener("click", () => setEditing(true));
+$("edit").addEventListener("click", () => data.kind === "own" ? openPicker() : setEditing(true));
+$("p-q").addEventListener("input", renderPicker);
+$("p-done").addEventListener("click", () => openGuest("own"));
+$("p-demo").addEventListener("click", () => openGuest("demo"));
+$("p-clear").addEventListener("click", () => { saveOwn([]); renderPicker(); });
+$("p-import").addEventListener("click", importOwned);
+if (HOSTED && !new URLSearchParams(location.search).has("demo")) addEventListener("hashchange", () => { if (readLink(location.hash)) location.reload(); });   // 在同一個分頁貼上私人連結
 $("edit-done").addEventListener("click", () => setEditing(false));
 $("hide-idle").addEventListener("click", () => { for (const g of data.games) if (isIdleGame(g)) mark(g.id, "hidden", true); renderLibrary(); });
 
@@ -1314,7 +1485,7 @@ const life = (() => {
 
     // ── 跑酷小遊戲 ──  mode：idle 散步、run 進行中、pause 暫停、over 撞到了
     let mode = "idle", run = null, best = 0;
-    try { best = Number(localStorage.getItem("backlog-run")) || 0; } catch {}
+    try { best = Number(localStorage.getItem(slot("backlog-run"))) || 0; } catch {}
     const button = (className, label, onClick, ...kids) => { const b = el("button", { type: "button", className, ariaLabel: label }, ...kids); b.addEventListener("click", e => { e.stopPropagation(); onClick(); }); return b; };
     const face = kind => { const c = el("canvas", { width: art[kind][0].width, height: art[kind][0].height }); c.getContext("2d").drawImage(art[kind][0], 0, 0); return c; };
     function menu(open) {
@@ -1333,7 +1504,7 @@ const life = (() => {
     function resume() { box.focus({ preventScroll: true }); mode = "run"; box.replaceChildren(); wake(); }
     function crash() {
       const score = Math.floor(run.far / 10), record = score > best;
-      if (record) { best = score; try { localStorage.setItem("backlog-run", String(best)); } catch {} }
+      if (record) { best = score; try { localStorage.setItem(slot("backlog-run"), String(best)); } catch {} }
       mode = "over"; run.ended = performance.now();
       stop(record ? `新紀錄 ${score} 分！` : `撞到了，${score} 分`, button("go", "再玩一次", () => begin(run.kind), "再玩一次"), button("link", "換一隻動物", () => { menu(true); box.querySelector(".animal").focus(); }, "換動物"), button("link", "結束遊戲", () => menu(false), "結束"));
     }
@@ -1578,6 +1749,7 @@ applyTheme(Object.hasOwn(THEMES, today.theme) ? today.theme : "oil");
   syncMarks();
   if (window.STEAM_RAW) return start(fromSteam(window.STEAM_RAW));
   document.querySelector("nav").hidden = true;
+  if (elsewhere()) $("setup").replaceChildren(el("h1", { textContent: "請改用另一個檔案打開" }), el("div", { className: "empty" }, el("p", { textContent: "每天更新的資料放在別的地方，這個檔案讀不到。請在同一個資料夾執行「打開今天玩什麼.command」。" })));
   show("setup");
 })();
 document.addEventListener("visibilitychange", refresh);
