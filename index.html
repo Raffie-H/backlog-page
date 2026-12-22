@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="今天玩什麼">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" id="tint" content="#0a0812">
+<link rel="apple-touch-icon" href="icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; font-src data:; img-src https://shared.akamai.steamstatic.com https://cdn.cloudflare.steamstatic.com">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>今天玩什麼</title>
+<style>
+/* 內嵌字型（只含用到的字）：Unbounded、Noto Sans TC，皆為 SIL Open Font License */
+@font-face { font-family: "Big"; font-weight: 900; src: url(data:font/woff2;base64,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) format("woff2"); unicode-range: U+25, U+2C, U+2E, U+30-39; }
+@font-face { font-family: "Big"; font-weight: 900; src: url(data:font/woff2;base64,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) format("woff2"); unicode-range: U+4E00-9FFF; }
+:root {
+  color-scheme: dark;
+  --bg: #07060f; --panel: #131126; --ink: #f3f1ff; --soft: #b3aed0; --line: #3a3564;
+  --accent: #f7ee2a; --on-accent: #17150a; --track: #211d40; --warn-bg: #f7ee2a; --warn-ink: #17150a;
+  --second: #ff4fd0; --on-second: #1f0417;   /* 桃紅：類型、測驗、完成率；黃色：時間、按鈕、排名 */
+  --round: 24px; --round-s: 16px; --pill: 999px;
+  --glass: rgb(66 56 122 / .16); --glass-line: rgb(216 196 255 / .42); --on-glass: #f0edfb;
+  --glass-fx: blur(9px) saturate(1.4) brightness(.6); --lift: none; --bar: rgb(255 255 255 / .25);
+  --plate: rgb(7 6 15 / .85); --chip: rgb(12 10 26 / .88); --halo: 7 6 15;   /* 文字底下的襯底和光暈，讓字在流動背景上看得清楚 */
+  --heading: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --numbers: "Big", "PingFang TC", "Noto Sans TC", sans-serif;
+}
+/* ── 其他風格（預設是「暗夜油彩」）── */
+:root[data-theme="sun"] {
+  color-scheme: light;
+  --bg: #fbf3ec; --panel: #fffcf9; --ink: #3a2c44; --soft: #5d4c67; --line: #e4d0da;
+  --accent: #9c2f64; --on-accent: #fff; --track: #f3e3e9; --warn-bg: #a8386f; --warn-ink: #fff;
+  --second: #6250ad; --on-second: #fff;
+  --glass: rgb(255 253 251 / .3); --glass-line: rgb(255 255 255 / .9); --on-glass: #4a3b55;
+  --glass-fx: blur(9px) saturate(1.25) brightness(1.05); --lift: 0 10px 30px rgb(150 90 130 / .16); --bar: rgb(98 80 173 / .18);
+  --plate: rgb(255 251 247 / .8); --chip: rgb(255 253 251 / .85); --halo: 255 249 244;
+  --round: 30px; --heading: "Songti TC", "Noto Serif TC", "PMingLiU", serif; --numbers: "Songti TC", "Noto Serif TC", "PMingLiU", serif;
+}
+:root[data-theme="tale"] {
+  --bg: #05110e; --panel: #0c1f1a; --ink: #f6f0e1; --soft: #aebdb0; --line: #2d4d42;
+  --accent: #ebbd62; --on-accent: #1d1404; --track: #17352d; --warn-bg: #ebbd62; --warn-ink: #1d1404;
+  --second: #f39468; --on-second: #260d02; --glass-fx: blur(9px) saturate(1.3) brightness(.55);
+  --glass: rgb(26 66 55 / .16); --glass-line: rgb(235 189 98 / .3); --on-glass: #efe9da; --bar: rgb(246 240 225 / .2);
+  --plate: rgb(4 14 11 / .85); --chip: rgb(7 23 19 / .88); --halo: 4 14 11;
+  --heading: "Songti TC", "Noto Serif TC", "PMingLiU", serif; --numbers: "Songti TC", "Noto Serif TC", "PMingLiU", serif;
+}
+:root[data-theme="plan"] {
+  --bg: #1539b4; --panel: #102f99; --ink: #fff; --soft: #e0e8ff; --line: #5b7fee;
+  --accent: #fff; --on-accent: #1233a3; --track: #2349c6; --warn-bg: #fff; --warn-ink: #1233a3;
+  --second: #ffb072; --on-second: #2b1200;
+  --glass: rgb(16 47 153 / .3); --glass-line: rgb(255 255 255 / .55); --on-glass: #edf1ff; --glass-fx: blur(2px) brightness(.8);
+  --plate: rgb(21 57 180 / .88); --chip: rgb(16 47 153 / .9); --halo: 21 57 180;
+}
+:root[data-theme="fog"] {
+  --bg: #0a0a0b; --panel: #161617; --ink: #ecebe8; --soft: #aba9a5; --line: #403e3d;
+  --accent: #ff6a59; --on-accent: #1c0300; --track: #272627; --warn-bg: #ff6a59; --warn-ink: #1c0300;
+  --second: #d3cdbf; --on-second: #17150f;
+  --glass: rgb(58 57 60 / .16); --glass-line: rgb(255 255 255 / .14); --on-glass: #e6e4e0; --glass-fx: blur(9px) brightness(.6);
+  --plate: rgb(10 10 11 / .85); --chip: rgb(18 18 19 / .88); --halo: 10 10 11;
+}
+:root[data-theme="fog"] :is(.cover, .poster) img { filter: saturate(.45); transition: filter .3s; }
+:root[data-theme="fog"] :is(.pick, .game):is(:hover, :focus-within, :focus-visible) img { filter: none; }
+h1, h2, h3 { font-family: var(--heading); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .8s; }
+/* 流動顏料與油膜：畫在所有內容後面 */
+#glow { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+#life { position: fixed; left: 0; bottom: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+#life.front { z-index: 3; }
+:root[data-theme="sun"] footer { padding-bottom: 110px; }   /* 留位置給草地 */
+:root[data-theme="plan"] :is(.pick, .game) { border: 1px dashed var(--glass-line); }
+@media (max-width: 700px) { #glow { opacity: .5; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; }
+main, .top { max-width: 1080px; margin: 0 auto; padding-inline: 24px; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.banner { background: var(--warn-bg); color: var(--warn-ink); padding: 10px 24px; text-align: center; font-weight: 600; }
+.top { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; padding-block: 20px; }
+nav { display: flex; gap: 20px; }
+nav button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 6px 0; color: var(--soft); }
+nav button[aria-current="page"] { color: var(--ink); border-color: var(--accent); font-weight: 600; }
+.sync:empty { display: none; }
+.sync { margin-left: auto; padding: 3px 10px; border-radius: var(--pill); background: var(--plate); color: var(--soft); font-size: 14px; }
+h1 { font-size: clamp(26px, 4.4vw, 40px); line-height: 1.35; font-weight: 700; margin: 28px 0 24px; text-wrap: balance; }
+h2 { font-size: 20px; margin: 0; }
+fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+legend { padding: 0; margin-bottom: 8px; color: var(--soft); font-size: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+/* 風格選單：圓形工具環 */
+.look-box { position: relative; z-index: 5; order: 1; }
+.look { display: flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px; border: 0; border-radius: var(--pill); background: var(--plate); font-size: 14px; }
+.disc { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--disc); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22); transition: transform .18s cubic-bezier(.3, 1.6, .5, 1); }
+.disc svg { width: 62%; height: 62%; }
+.ring { position: absolute; right: -4px; top: calc(100% + 10px); width: 212px; height: 212px; border-radius: 50%; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 14px 36px rgb(0 0 0 / .28);
+  transform-origin: 78% 0; animation: pop .2s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } }
+.ring button { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px; padding: 0; border: 0; border-radius: 50%; background: none;
+  transform: rotate(var(--at)) translateY(-70px) rotate(calc(-1 * var(--at))); }
+.ring .disc { width: 100%; height: 100%; }
+.ring button:is(:hover, :focus-visible) .disc { transform: scale(1.1); }
+.ring button[aria-pressed="true"] .disc { box-shadow: 0 0 0 3px var(--panel), 0 0 0 5px var(--accent); }
+.ring button:focus-visible { outline-offset: 6px; }
+.hub { position: absolute; inset: 0; display: grid; place-content: center; font: 700 14px/1.4 var(--heading); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .ring { animation: none; } .disc { transition: none; } }
+@media (max-width: 560px) { .look-box { order: 0; margin-left: auto; } .top { column-gap: 8px; } }
+.chip { background: var(--chip); border: 1px solid var(--line); border-radius: var(--pill); padding: 6px 14px; min-height: 40px; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+#genres .chip[aria-pressed="true"] { background: var(--second); border-color: var(--second); color: var(--on-second); }
+.time-pick { margin: 28px 0 36px; }
+.time-pick legend { color: var(--ink); margin-bottom: 18px; }
+.time-pick h1 { margin: 0; }
+.time-pick .chips { gap: 12px; }
+.time-pick .chip { padding: 12px 30px; min-height: 64px; font-size: 24px; font-weight: 600; }
+@media (max-width: 560px) { .time-pick .chip { padding: 8px 20px; min-height: 52px; font-size: 19px; } }
+.chip small { opacity: .75; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.link { background: none; border: 0; padding: 6px 4px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 36px 0 14px; }
+.picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.pick { background: var(--glass); -webkit-backdrop-filter: var(--glass-fx); backdrop-filter: var(--glass-fx); box-shadow: var(--lift); border: 1px solid var(--glass-line); overflow: hidden; display: flex; flex-direction: column; border-radius: var(--round); }
+.cover { aspect-ratio: 460 / 215; background: var(--track); display: grid; place-items: center; overflow: hidden; color: var(--accent); font-size: 40px; font-weight: 700; }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pick .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.pick h3 { margin: 0; font-size: 18px; line-height: 1.4; }
+.pick ul { margin: 0; padding-left: 1.2em; font-size: 15px; color: var(--on-glass); }
+.pick .acts { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+.go { background: var(--accent); color: var(--on-accent); border-radius: var(--pill); padding: 8px 16px; text-decoration: none; font-weight: 600; }
+.note { color: var(--soft); font-size: 14px; max-width: 68ch; }
+::placeholder { color: var(--soft); opacity: 1; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.filters input, select { background: var(--panel); border: 1px solid var(--line); border-radius: var(--pill); padding: 7px 16px; }
+.filters input { flex: 1 1 220px; min-width: 0; }
+#today legend, .row h2, .row .link, .hero, #count, .note { text-shadow: 0 0 6px rgb(var(--halo)), 0 0 14px rgb(var(--halo)); }
+.row h2, .row .link, #genres .link, #quiz .link { padding: 4px 14px; border-radius: var(--pill); background: var(--plate); }
+.row h2 { margin-left: -14px; }
+@media (max-width: 700px) { nav { margin-left: -10px; padding: 0 16px; border-radius: var(--pill); background: var(--plate); } }
+.hero .facts { text-shadow: none; }
+
+/* 遊戲圖片往下漸漸透明，融進玻璃卡片 */
+.cover, .poster { background: none; mask-image: linear-gradient(#000 45%, rgb(0 0 0 / .55) 75%, transparent); }
+.pick .body { margin-top: -22px; position: relative; }
+.stats { margin-top: -34px; position: relative; }
+.pick h3, .stats .title { text-shadow: 0 0 5px rgb(var(--halo) / .9), 0 0 12px rgb(var(--halo) / .9); }
+
+/* 類型小測驗 */
+.quiz-entry { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; width: 100%; margin-bottom: 14px; padding: 12px 18px; text-align: left;
+  background: var(--panel); border: 1px solid var(--second); border-radius: var(--round); }
+.quiz-entry:hover { background: var(--track); }
+.quiz-entry b { color: var(--second); }
+.quiz-entry i { margin-left: auto; padding: 8px 20px; border-radius: var(--pill); background: var(--second); color: var(--on-second); font-style: normal; font-weight: 600; }
+.quiz-entry span { color: var(--soft); font-size: 14px; }
+#quiz { max-width: 720px; }
+.steps { display: flex; gap: 6px; margin: 28px 0 10px; }
+.steps i { flex: 1; height: 6px; border-radius: 3px; background: var(--track); }
+.steps i.on { background: var(--second); }
+#quiz h1 { margin: 20px 0 24px; }
+#quiz h1:focus { outline: none; }
+.answers { display: grid; gap: 12px; }
+.answers button { padding: 16px 20px; text-align: left; font-size: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--round); }
+.answers button:hover, .answers button.was { border-color: var(--accent); background: var(--track); }
+.result { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 12px; }
+.result li { padding: 16px 20px; background: var(--panel); border: 1px solid var(--second); border-radius: var(--round); }
+.result b { display: block; font-size: 22px; }
+.result span { color: var(--soft); font-size: 15px; }
+.quiz-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 22px; }
+button.go { border: 0; min-height: 44px; }
+
+/* 遊戲庫：年度回顧風格 */
+#library { --display: var(--numbers); }
+.hero { padding: 56px 0 64px; }
+.hero h1 { margin: 0; font: 900 clamp(22px, 3.4vw, 36px)/1.3 var(--display); }
+.hero .huge { font: 900 clamp(60px, 15vw, 184px)/1.05 var(--display); letter-spacing: -.05em; margin: 12px 0 8px; }
+.hero .facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; padding: 0; list-style: none; }
+.hero .facts li { padding: 8px 20px; border-radius: var(--pill); color: var(--on-accent); font: 900 18px/1.4 var(--display); }
+.hero .facts li { background: var(--accent); } .hero .facts li:first-child { background: var(--second); color: var(--on-second); }
+.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 18px; margin-top: 22px; }
+.game { position: relative; display: flex; flex-direction: column; padding: 0; border: 0; text-align: left; overflow: hidden;
+  background: var(--glass); -webkit-backdrop-filter: var(--glass-fx); backdrop-filter: var(--glass-fx); box-shadow: var(--lift); color: var(--ink); transition: transform .18s; border-radius: var(--round); }
+.game:hover { transform: translateY(-6px); }
+.game:focus-visible { outline: 4px solid var(--ink); outline-offset: -8px; }
+@media (prefers-reduced-motion: reduce) { .game { transition: none; } .game:hover { transform: none; } }
+.poster { display: grid; place-items: center; aspect-ratio: 2 / 3; overflow: hidden; color: var(--accent); font-size: 84px; font-weight: 700; }
+.poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rank { position: absolute; left: 0; top: 0; min-width: 44px; padding: 6px 10px; text-align: center; background: var(--accent); color: var(--on-accent); font: 900 22px/1.3 var(--display); border-radius: 0 0 var(--round-s) 0; }
+.stats { display: flex; flex-direction: column; flex: 1; padding: 12px 14px 14px; }
+.stats .title { font-size: 14px; font-weight: 600; line-height: 1.4; margin-bottom: 6px; }
+.stats .time { font: 900 30px/1.15 var(--display); letter-spacing: -.03em; }
+.stats small { font-size: 14px; letter-spacing: 0; }
+.stats .rate { margin-top: auto; padding-top: 12px; }
+.stats .rate b { font: 900 20px/1.2 var(--display); }
+.stats .rate small { font-weight: 600; margin-left: 6px; }
+.bar { display: block; height: 10px; border-radius: 5px; background: var(--bar); overflow: hidden; margin-bottom: 6px; }
+.bar i { display: block; height: 100%; background: var(--second); border-radius: 0 4px 4px 0; }
+.edit-bar { position: sticky; top: 12px; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 24px 0 18px; padding: 14px 20px;
+  background: var(--panel); border: 1px solid var(--accent); border-radius: var(--round); }
+.edit-bar div { flex: 1 1 280px; } .edit-bar h1 { margin: 0; font-size: 22px; } .edit-bar p { margin: 2px 0 0; font-size: 15px; color: var(--soft); } .edit-bar b { color: var(--accent); }
+.edit-bar .chip:disabled { opacity: .6; cursor: default; }
+.pin { position: absolute; left: 10px; top: 10px; padding: 3px 12px; border-radius: var(--pill); background: #0a0a0c; color: #fff; font-size: 14px; font-weight: 600; }
+.pin:empty { display: none; }
+.game[aria-pressed=true] .poster, .game[aria-pressed=true] .stats { opacity: .3; }
+.game[aria-pressed=true] .pin { background: var(--accent); color: var(--on-accent); }
+.badge { position: absolute; right: 8px; top: 8px; background: #0a0a0c; color: #fff; font-size: 14px; font-weight: 600; padding: 3px 10px; border-radius: var(--pill); }
+@media (min-width: 700px) {
+  .game.first { grid-column: span 2; grid-row: span 2; }
+  .game.first .poster { flex: 1; aspect-ratio: auto; min-height: 0; position: relative; }
+  .game.first .poster img { position: absolute; inset: 0; }
+  .game.first .stats { flex: none; padding: 18px 20px 20px; }
+  .game.first .time { font-size: 60px; } .game.first .title { font-size: 18px; } .game.first .rate b { font-size: 32px; }
+  .game.first .rank { font-size: 44px; min-width: 76px; }
+}
+dialog { width: min(440px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: 28px; padding: 24px; background: var(--panel); color: var(--ink); }
+dialog::backdrop { background: rgb(0 0 0 / .7); }
+dialog label { display: grid; gap: 6px; margin-top: 16px; font-size: 14px; color: var(--soft); }
+dialog select { font-size: 16px; color: var(--ink); }
+dialog .acts { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
+.empty { padding: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--round); }
+.empty p { margin: 0 0 14px; max-width: 68ch; }
+.empty li { margin-bottom: 8px; }
+code { background: var(--track); border-radius: 4px; padding: 1px 6px; font-size: .92em; }
+footer { padding-block: 40px; }
+/* iPhone：避開瀏海和底部橫條，拿掉點擊時的灰底和誤放大 */
+body { -webkit-text-size-adjust: 100%; }
+.top { padding-top: calc(20px + env(safe-area-inset-top)); } footer { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+@media (pointer: coarse) {
+  button, a, select, input { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .filters input, select { font-size: 16px; min-height: 44px; }
+  .link, nav button { min-height: 44px; }
+  .game:hover { transform: none; }
+}
+/* 霧中暗房：每日一句 */
+.omen { display: none; margin: 24px auto 0; max-width: 640px; text-align: center; }
+:root[data-theme="fog"] .omen { display: block; }
+.omen blockquote { margin: 0; font: 500 clamp(20px, 2.6vw, 26px)/1.7 "Songti TC", "Noto Serif TC", "PMingLiU", serif; letter-spacing: .04em; text-wrap: balance; text-shadow: 0 0 18px rgb(255 90 70 / .45), 0 0 8px rgb(var(--halo)); }
+.omen p { margin: 14px 0 0; font: italic 15px/1.6 Georgia, serif; color: var(--soft); text-wrap: balance; }
+.omen figcaption { margin-top: 8px; font-size: 14px; color: var(--soft); } .omen p, .omen figcaption { text-shadow: 0 0 6px rgb(var(--halo)), 0 0 12px rgb(var(--halo)); }
+/* 午後日光：跑酷小遊戲 */
+#run { position: fixed; z-index: 4; right: 16px; bottom: max(9px, env(safe-area-inset-bottom) - 8px); display: flex; align-items: center; justify-content: center; gap: 8px 14px; outline: none; }
+#run:empty { display: none; }
+#run.open { padding: 8px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--round); box-shadow: var(--lift); font-size: 15px; }
+#run.playing { inset: auto 0 0; height: 190px; display: flex; padding-bottom: 50px; cursor: pointer; touch-action: manipulation; }
+#run.playing b { font-size: 20px; }
+#run .animal { display: grid; justify-items: center; align-content: end; gap: 2px; min-width: 62px; height: 66px; padding: 4px; background: none; border: 0; border-radius: 16px; }
+#run .animal:hover { background: var(--track); } #run .animal canvas { height: 38px; image-rendering: pixelated; } #run small { font-size: 13px; }
+@media (max-width: 560px) { #run.open { left: 16px; flex-wrap: wrap; } #run.open span { width: 100%; text-align: center; } }
+@media (max-width: 560px) { .games { grid-template-columns: 1fr 1fr; gap: 12px; } .stats .time { font-size: 24px; } .stats { padding-inline: 12px 10px; } .stats .rate b { font-size: 17px; } .stats .rate small { margin-left: 3px; } main, .top { padding-inline: 16px; } .sync { margin: 0 auto 0 -10px; } }
+#setup input { flex: 1 1 14rem; min-width: 0; min-height: 44px; padding: 0 18px; font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 999px; }
+</style>
+</head>
+<body>
+<canvas id="glow" aria-hidden="true"></canvas>
+<canvas id="life" aria-hidden="true"></canvas>
+<svg hidden>
+  <symbol id="i-oil" viewBox="0 0 48 48"><path d="M8 18c5.3-6 10.7-6 16 0s10.7 6 16 0M8 31c5.3-6 10.7-6 16 0s10.7 6 16 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 48 48"><path d="M10 28a14 14 0 0 1 28 0Z" fill="currentColor"/><path d="M8 37h32" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-tale" viewBox="0 0 48 48"><path d="M24 5c1.8 12.5 6.5 17.2 19 19-12.5 1.8-17.2 6.5-19 19-1.8-12.5-6.5-17.2-19-19 12.5-1.8 17.2-6.5 19-19Z" fill="currentColor"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 48 48"><path d="M11.5 8.5h9a3 3 0 0 1 3 3v12h-12a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3Z M24.5 24.5h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3Z" fill="currentColor"/><path d="M29.5 10.5h6a2 2 0 0 1 2 2v6M10.5 29.5v6a2 2 0 0 0 2 2h6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="i-fog" viewBox="0 0 48 48"><path d="M28 7a17.5 17.5 0 1 0 13 23.5A14.5 14.5 0 0 1 28 7Z" fill="currentColor"/></symbol>
+</svg>
+<div class="banner" id="banner" hidden>這是範例資料，不是你的 Steam 遊戲庫</div>
+<header class="top">
+  <nav aria-label="頁面">
+    <button data-view="today" aria-current="page">今天玩什麼</button>
+    <button data-view="quiz">小測驗</button>
+    <button data-view="library">遊戲庫</button>
+  </nav>
+  <div class="look-box" id="look-box">
+    <button class="look" id="look" type="button" aria-expanded="false" aria-controls="ring"></button>
+    <div class="ring" id="ring" role="group" aria-label="選擇頁面風格" hidden><div id="wheel"></div><b class="hub" id="hub" aria-live="polite"></b></div>
+  </div>
+  <span class="sync" id="sync"></span>
+</header>
+<main>
+  <section id="setup" hidden>
+    <h1>先把你的 Steam 遊戲庫接進來</h1>
+    <div class="empty">
+      <p><b>之前已經連結過？</b>這個檔案旁邊沒有你的遊戲資料，所以時間、類型和推薦都不會出現。請把它放回原本的資料夾（裡面有「data」資料夾），檔名要是 <code>index.html</code>，再打開一次。</p>
+      <p><b>第一次使用：</b></p>
+      <ol>
+        <li>打開「終端機」，輸入 <code>bash</code> 和一個空格。</li>
+        <li>把這個資料夾裡的「更新遊戲庫.command」拖進終端機視窗，按 Enter。</li>
+        <li>照畫面指示貼上 Steam Web API 金鑰和個人檔案網址。完成後這個網頁會自動打開。</li>
+      </ol>
+      <p class="note">金鑰只存在這台 Mac 的鑰匙圈，不會寫進網頁。整個過程不需要 Steam 密碼。</p>
+      <div class="quiz-acts"><button class="go" id="setup-quiz" type="button">先做小測驗，看看適合什麼類型</button><button class="chip" id="try-sample">先用範例資料看看</button></div>
+    </div>
+  </section>
+
+  <section id="today" hidden>
+    <fieldset class="time-pick"><legend><h1>今天想玩多久</h1></legend><div class="chips" id="times"></div></fieldset>
+    <fieldset><legend>想玩什麼類型（可複選，不選就是都可以）</legend><button class="quiz-entry" id="quiz-entry" type="button"><b>不知道想玩什麼？</b><span>回答 8 題，幫你選類型</span><i>開始小測驗</i></button><div class="chips" id="genres"></div></fieldset>
+    <div class="row"><h2>推薦你玩</h2><button class="link" id="next">換一批</button></div>
+    <div class="picks" id="picks" aria-live="polite"></div>
+  </section>
+
+  <section id="quiz" hidden></section>
+
+  <section id="library" hidden>
+    <div class="hero"><div id="hero"></div></div>
+    <div class="edit-bar" id="edit-bar" hidden>
+      <div><h1>編輯遊戲庫</h1><p>點一下遊戲就會隱藏，再點一下就恢復。<b id="edit-count" aria-live="polite"></b></p></div>
+      <button class="chip" id="hide-idle" type="button"></button>
+      <button class="go" id="edit-done" type="button">完成</button>
+    </div>
+    <div class="filters">
+      <input type="search" id="q" placeholder="搜尋遊戲名稱" aria-label="搜尋遊戲名稱">
+      <select id="f-status" aria-label="狀態"></select>
+      <select id="sort" aria-label="排序">
+        <option value="time">遊玩時數</option><option value="last">最近玩過</option>
+        <option value="ach">成就完成率</option><option value="name">名稱</option>
+      </select>
+      <button class="chip" id="edit" type="button">編輯遊戲庫</button>
+    </div>
+    <div class="games" id="rows"></div>
+    <p class="note" id="count"></p>
+  </section>
+  <dialog id="detail" aria-labelledby="d-name">
+    <h2 id="d-name"></h2>
+    <p class="note" id="d-info"></p>
+    <label>狀態<select id="d-status"></select></label>
+    <label>一次適合玩多久<select id="d-length"></select></label>
+    <form method="dialog" class="acts"><a class="go" id="d-open">在 Steam 開啟</a><button class="link" id="d-hide" type="button">隱藏這款遊戲</button><button class="chip">關閉</button></form>
+  </dialog>
+  <footer><figure class="omen" id="omen"></figure></footer>
+  <div id="run" tabindex="-1" role="group" aria-label="跑酷小遊戲"></div>
+</main>
+
+<script src="data/steam-data.js"></script>
+<script src="data/auto.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const DAY = 86400;
+
+// ── 設定：要調整推薦邏輯，改這裡 ──────────────────────────
+const TIMES = [            // want：1 短、2 中、3 長
+  { min: 30,  label: "30 分鐘", want: 1 },
+  { min: 60,  label: "1 小時",  want: 1.5 },
+  { min: 120, label: "2 小時",  want: 2.1 },
+  { min: 180, label: "3 小時",  want: 2.6 },
+  { min: 300, label: "半天",    want: 3 },
+];
+const LENGTHS = { 1: "1 小時內", 2: "1 到 2 小時", 3: "2 小時以上" };
+// Steam 標籤編號 → 一次大概適合玩多久
+const TAG_LENGTH = {
+  1: [597, 1664, 1666, 1743, 699, 701, 1752, 1773, 4255, 4234, 4885],
+  2: [1716, 3959, 42804, 32322, 1091588, 1663, 1625, 1628, 3799, 1667, 1645, 1742, 1718],
+  3: [122, 4434, 4474, 1695, 4364, 1670, 9, 599, 4328, 1662, 7332, 12472, 3810, 1754, 29482],
+};
+// 不算「類型」的標籤，不放進選單
+const NOT_GENRE = new Set([4182, 3859, 1756, 492, 493, 4166, 113, 3871, 4191, 7481, 7208, 1693, 3839, 12095, 6650]);
+// 頁面風格：tags 是哪些 Steam 標籤會投給這個風格，數字是權重。遊戲本身越前面的標籤，票數越多。
+// 顏色在最上面的 CSS（data-theme），背景畫法在最下面的 SHADER（順序要跟這裡一樣）
+const THEMES = {
+  oil: { disc: "#1b1533", mark: "#ff7bdc", name: "暗夜油彩", kind: "動作、大作", tags: { 19: 1, 1774: 1, 1663: 1.2, 3814: 1.2, 1646: 1, 29482: 1.5, 1743: 1.2, 699: 1.5, 1775: 1, 4637: 1, 4168: 1, 1678: .8, 4115: 1, 1697: .8, 1695: .8, 4145: .8, 4175: .6, 3942: .5, 1716: .6, 1773: .8, 1628: 1, 1625: .6, 4026: .4 } },
+  sun: { disc: "#ffe6df", mark: "#d9633c", name: "午後日光", kind: "休閒、經營", tags: { 597: 1, 599: .6, 1654: 1.2, 97376: 1.5, 10235: 1.5, 87918: 2, 12472: .7, 1643: .8, 5350: 1, 4726: 1.2, 4328: 1, 1100689: .5, 615955: 1.5, 1320952: 1.5, 7178: 1 } },
+  tale: { disc: "#14513f", mark: "#ebbd62", name: "森夜鎏金", kind: "故事、角色扮演", tags: { 122: .8, 1742: 1.2, 6426: 1.2, 3799: 1.8, 4434: 1.5, 4474: 1.5, 1684: 1, 21: .5, 5900: 1, 1698: 1.2, 6971: 1 } },
+  plan: { disc: "#2450d8", mark: "#ffffff", name: "藍圖", kind: "策略、解謎", tags: { 9: 1, 1664: 1.4, 1677: 1, 1741: 1, 1666: 1.2, 32322: 1.2, 1091588: .8, 4364: 1.2, 1708: 1, 5613: 1.2, 7332: .8, 255534: 1.5, 1676: 1 } },
+  fog: { disc: "#373538", mark: "#ff7a6a", name: "霧中暗房", kind: "恐怖、懸疑", tags: { 1667: 2, 1721: 2, 3978: 2, 5716: .8, 4342: .5, 1687: .4 } },
+};
+// 霧中暗房頁尾的每日一句：中文、原文、出處。每天換一句，16 天輪完一次；數量改了，下面的 7 要換成跟總數互質的數
+const OMENS = [
+  ["當你凝視深淵，深淵也在凝視你。", "Und wenn du lange in einen Abgrund blickst, blickt der Abgrund auch in dich hinein.", "尼采《善惡的彼岸》第 146 節"],
+  ["我想，這世上最仁慈的事，莫過於人心無法把它所知的一切拼湊起來。", "The most merciful thing in the world, I think, is the inability of the human mind to correlate all its contents.", "H. P. 洛夫克拉夫特〈克蘇魯的呼喚〉"],
+  ["我們住在一座名為無知的平靜島上，四周是無垠的黑色汪洋，而我們本就不該遠航。", "We live on a placid island of ignorance in the midst of black seas of infinity, and it was not meant that we should voyage far.", "H. P. 洛夫克拉夫特〈克蘇魯的呼喚〉"],
+  ["在拉萊耶的宅邸裡，死去的克蘇魯在夢中等待。", "In his house at R’lyeh dead Cthulhu waits dreaming.", "H. P. 洛夫克拉夫特〈克蘇魯的呼喚〉"],
+  ["能夠永恆長眠的並未死去；在詭譎的萬古之中，連死亡也會消逝。", "That is not dead which can eternal lie, And with strange aeons even death may die.", "H. P. 洛夫克拉夫特〈克蘇魯的呼喚〉"],
+  ["升起的終會沉沒，沉沒的也可能再度升起。", "What has risen may sink, and what has sunk may rise.", "H. P. 洛夫克拉夫特〈克蘇魯的呼喚〉"],
+  ["可憎之物在深淵裡等待、作夢，腐朽正蔓延於人類搖搖欲墜的城市。", "Loathsomeness waits and dreams in the deep, and decay spreads over the tottering cities of men.", "H. P. 洛夫克拉夫特〈克蘇魯的呼喚〉"],
+  ["舊日支配者昔在、今在，將來亦在。", "The Old Ones were, the Old Ones are, and the Old Ones shall be.", "H. P. 洛夫克拉夫特〈敦威治恐怖事件〉"],
+  ["如今人類統治之處，曾由祂們統治；人類統治之處，祂們很快將再度統治。", "Man rules now where They ruled once; They shall soon rule where man rules now.", "H. P. 洛夫克拉夫特〈敦威治恐怖事件〉"],
+  ["夏天過後是冬天，冬天過後又是夏天。", "After summer is winter, and after winter summer.", "H. P. 洛夫克拉夫特〈敦威治恐怖事件〉"],
+  ["大地的細孔本已足夠，卻有巨穴在暗中掘開；本該爬行之物，學會了行走。", "Great holes secretly are digged where earth’s pores ought to suffice, and things have learnt to walk that ought to crawl.", "H. P. 洛夫克拉夫特〈魔宴〉"],
+  ["童年回憶只帶來恐懼與悲傷的人，何其不幸。", "Unhappy is he to whom the memories of childhood bring only fear and sadness.", "H. P. 洛夫克拉夫特〈異鄉人〉"],
+  ["我始終知道自己是個異鄉人；在這個世紀，在那些仍然是人的人之中，我是陌生者。", "I know always that I am an outsider; a stranger in this century and among those who are still men.", "H. P. 洛夫克拉夫特〈異鄉人〉"],
+  ["人類最古老、最強烈的情感是恐懼，而最古老、最強烈的恐懼，是對未知的恐懼。", "The oldest and strongest emotion of mankind is fear, and the oldest and strongest kind of fear is fear of the unknown.", "H. P. 洛夫克拉夫特《文學中的超自然恐怖》"],
+  ["那只是一種來自星空之外的顏色，來自無形無限之域的駭人使者。", "It was just a colour out of space—a frightful messenger from unformed realms of infinity beyond all Nature as we know it.", "H. P. 洛夫克拉夫特〈星之彩〉"],
+  ["阿卡姆以西，山丘荒莽聳立，深林幽谷從未有斧頭砍伐過。", "West of Arkham the hills rise wild, and there are valleys with deep woods that no axe has ever cut.", "H. P. 洛夫克拉夫特〈星之彩〉"],
+];
+// 編輯遊戲庫時，帶有這些標籤的遊戲會排在最前面，也可以一次全部隱藏
+const IDLE_TAGS = new Set([615955, 1320952, 379975]);   // 放置、桌面夥伴、點擊類
+// 類型小測驗：每個答案替哪些 Steam 標籤加幾分。要改題目或增加題目，改這裡就好。
+const QUIZ = [
+  { ask: "今天的精神怎麼樣？", answers: [
+    { text: "有點累，輕鬆就好", tags: { 597: 3, 1654: 3, 97376: 3, 10235: 1, 1664: 1 } },
+    { text: "還不錯，可以專心玩", tags: { 21: 2, 122: 2, 9: 1, 1742: 1 } },
+    { text: "精神很好，越難越有趣", tags: { 4026: 3, 29482: 3, 1716: 2, 19: 1 } } ] },
+  { ask: "最想要哪一種感覺？", answers: [
+    { text: "熱血刺激", tags: { 19: 4, 1774: 2, 1646: 2, 699: 1, 1743: 1 } },
+    { text: "沉浸在故事裡", tags: { 1742: 4, 122: 2, 6426: 2, 3799: 2 } },
+    { text: "動腦想通的瞬間", tags: { 1664: 4, 9: 2, 5613: 2, 1677: 1 } },
+    { text: "慢慢打造自己的東西", tags: { 599: 3, 1643: 3, 4328: 2, 12472: 2, 87918: 2, 3810: 2 } } ] },
+  { ask: "手想要多忙？", answers: [
+    { text: "手忙腳亂，考驗反應", tags: { 19: 2, 1625: 2, 1774: 2, 1752: 2, 1743: 2, 699: 1 } },
+    { text: "想清楚再行動", tags: { 1677: 3, 9: 3, 1741: 2, 1666: 2, 32322: 2, 1664: 1 } },
+    { text: "隨意走走看看", tags: { 3834: 3, 1695: 2, 5900: 2, 21: 2, 1654: 1 } } ] },
+  { ask: "想待在什麼樣的世界？", answers: [
+    { text: "劍與魔法的奇幻世界", tags: { 1684: 3, 122: 2 } },
+    { text: "未來科幻或太空", tags: { 3942: 3, 1755: 2, 4115: 2 } },
+    { text: "陰森詭異，想被嚇", tags: { 1667: 7, 1721: 3, 3978: 3, 5716: 2 } },
+    { text: "溫馨的日常", tags: { 10235: 3, 97376: 2, 87918: 2, 599: 1, 597: 1 } },
+    { text: "都可以", tags: {} } ] },
+  { ask: "今天跟誰一起玩？", answers: [
+    { text: "自己一個人", tags: {} },
+    { text: "跟朋友合作", tags: { 1685: 8, 3843: 6 } },
+    { text: "跟別人比高下", tags: { 1775: 8, 1743: 2, 701: 2 } } ] },
+];
+// 不直接問遊戲的題目：每次測驗隨機抽幾題，穿插在上面的題目之間。分數比較低，只會讓結果偏一點。
+// always 的題目每次都會出現；why 是結果頁上顯示的說法。
+const SIDE_COUNT = 3;
+const SIDE_QUIZ = [
+  { ask: "你今天想要吃炸雞嗎？", always: true, answers: [
+    { text: "要，而且要大辣", why: "大辣炸雞", tags: { 19: 2, 1646: 2, 1774: 1, 4026: 1 } },
+    { text: "要，點一桶大家分", why: "一桶大家分的炸雞", tags: { 1685: 2, 3843: 2, 1719: 2, 597: 1 } },
+    { text: "想吃，但我要自己炸", why: "自己炸的炸雞", tags: { 1643: 2, 599: 2, 12472: 1, 1662: 1 } },
+    { text: "今天想吃清淡一點", why: "清淡一點", tags: { 97376: 2, 1654: 2, 597: 1, 10235: 1 } } ] },
+  { ask: "電梯門打開，裡面站滿了人，你會？", answers: [
+    { text: "擠進去", why: "擠進電梯", tags: { 19: 2, 1775: 1, 1774: 1 } },
+    { text: "等下一班", why: "等下一班電梯", tags: { 1677: 2, 9: 2, 1654: 1 } },
+    { text: "走樓梯，順便看看每一層", why: "走樓梯看每一層", tags: { 3834: 2, 21: 2, 1625: 1 } } ] },
+  { ask: "半夜三點，廚房傳來一個聲音。", answers: [
+    { text: "去看看是什麼", why: "半夜去廚房看看", tags: { 1667: 2, 5716: 2, 21: 1 } },
+    { text: "先推理一下可能是誰", why: "先推理是誰", tags: { 5613: 2, 1664: 2, 9: 1 } },
+    { text: "拿起拖鞋衝出去", why: "拿拖鞋衝出去", tags: { 19: 2, 1646: 2, 4136: 1 } },
+    { text: "棉被蓋好，繼續睡", why: "棉被蓋好繼續睡", tags: { 1654: 2, 97376: 2, 597: 1 } } ] },
+  { ask: "你撿到一張手繪地圖，第一個念頭是？", answers: [
+    { text: "現在就出發", why: "拿著地圖就出發", tags: { 21: 2, 1695: 2, 3834: 1 } },
+    { text: "是誰畫的？為什麼丟在這裡？", why: "想知道地圖是誰畫的", tags: { 1742: 2, 5716: 2, 5613: 1 } },
+    { text: "這張畫得不好，我來重畫", why: "重畫一張地圖", tags: { 1643: 2, 3810: 2, 4328: 1 } } ] },
+  { ask: "行李箱關不起來，怎麼辦？", answers: [
+    { text: "全部拿出來，重新排一次", why: "重排行李箱", tags: { 1664: 2, 12472: 2, 9: 1 } },
+    { text: "坐上去，硬拉", why: "坐在行李箱上硬拉", tags: { 19: 2, 4136: 2, 1743: 1 } },
+    { text: "其實我只帶了一個背包", why: "只帶一個背包", tags: { 1662: 2, 21: 2, 1716: 1 } } ] },
+  { ask: "今天如果是一種天氣，會是？", answers: [
+    { text: "打雷閃電", why: "打雷閃電", tags: { 19: 2, 29482: 1, 1774: 1, 4026: 1 } },
+    { text: "起大霧", why: "起大霧", tags: { 5716: 2, 1667: 2, 1721: 1 } },
+    { text: "適合曬棉被的太陽", why: "曬棉被的太陽", tags: { 97376: 2, 87918: 2, 10235: 1 } },
+    { text: "下雨，剛好不用出門", why: "下雨不用出門", tags: { 1742: 2, 122: 2, 3799: 1 } } ] },
+  { ask: "路邊有一隻貓盯著你看。", answers: [
+    { text: "蹲下來，跟牠對看", why: "蹲下來跟貓對看", tags: { 97376: 2, 1654: 1, 10235: 1, 597: 1 } },
+    { text: "跟著牠走，看牠要去哪", why: "跟著貓走", tags: { 3834: 2, 21: 2, 1695: 1 } },
+    { text: "牠一定知道什麼", why: "那隻貓一定知道什麼", tags: { 5716: 2, 1684: 1, 1742: 1, 5613: 1 } } ] },
+  { ask: "手機只剩 1% 的電，你會？", answers: [
+    { text: "繼續滑，看能撐多久", why: "1% 的電繼續滑", tags: { 1716: 2, 4026: 2, 19: 1 } },
+    { text: "馬上開省電模式", why: "馬上開省電模式", tags: { 12472: 2, 1662: 2, 9: 1 } },
+    { text: "關機，享受安靜", why: "關機享受安靜", tags: { 1654: 2, 5900: 2, 97376: 1 } } ] },
+];
+// Steam 類型的中文名稱（GetTagList，2026-12-22）：還沒連結、或這次沒讀到名稱時使用
+const STEAM_TAGS = new Map([[9,"策略"],[19,"動作"],[21,"冒險"],[84,"設計及繪圖"],[87,"工具"],[113,"免費遊玩"],[122,"角色扮演"],[128,"大型多人"],[492,"獨立"],[493,"搶先體驗"],[597,"休閒"],[599,"模擬"],[699,"競速"],[701,"運動"],[784,"影像製作"],[809,"圖片編輯"],[872,"動畫和模型製作"],[1027,"音訊製作"],[1036,"教育學習"],[1445,"訓練軟體"],[1616,"火車"],[1621,"音樂"],[1625,"平台"],[1628,"類銀河戰士惡魔城"],[1637,"狗"],[1638,"Dog"],[1643,"建造"],[1644,"駕駛"],[1645,"塔防"],[1646,"砍殺"],[1647,"西部"],[1651,"諷刺"],[1654,"放鬆"],[1659,"喪屍"],[1662,"生存"],[1663,"第一人稱射擊"],[1664,"解謎"],[1665,"三消"],[1666,"卡牌遊戲"],[1667,"恐怖"],[1669,"可製作模組"],[1670,"4X"],[1671,"超級英雄"],[1673,"外星人"],[1674,"打字"],[1676,"即時策略"],[1677,"回合制"],[1678,"戰爭"],[1680,"搶劫"],[1681,"海盜"],[1684,"奇幻"],[1685,"合作"],[1687,"潛行"],[1688,"忍者"],[1693,"經典"],[1695,"開放世界"],[1697,"第三人稱視角"],[1698,"點擊冒險"],[1702,"工藝"],[1708,"戰術"],[1710,"超現實"],[1714,"迷幻"],[1716,"類 Rogue"],[1717,"六角格棋盤"],[1718,"多人線上戰術競技"],[1719,"歡樂"],[1720,"迷宮探索"],[1721,"心理恐怖"],[1723,"動作即時策略"],[1730,"倉庫番"],[1732,"立體像素"],[1733,"Unforgiving"],[1734,"快節奏"],[1738,"隱藏物件"],[1741,"回合制策略"],[1742,"劇情豐富"],[1743,"格鬥"],[1746,"籃球"],[1751,"漫畫"],[1752,"節奏"],[1753,"滑板"],[1754,"MMORPG"],[1755,"太空"],[1756,"好評原聲帶"],[1759,"永久死亡"],[1770,"棋盤遊戲"],[1773,"街機"],[1774,"射擊"],[1775,"玩家對戰"],[1776,"間諜"],[1777,"蒸汽龐克"],[3796,"小說改編"],[3798,"橫向捲軸"],[3799,"視覺小說"],[3810,"沙盒"],[3813,"即時戰術"],[3814,"第三人稱射擊"],[3834,"探索"],[3835,"末日之後"],[3839,"第一人稱視角"],[3841,"單機合作"],[3843,"線上合作"],[3854,"故事架構豐富"],[3859,"多人"],[3871,"2D"],[3877,"精確平台"],[3878,"競技"],[3916,"老式"],[3920,"烹飪"],[3934,"沉浸"],[3942,"科幻"],[3952,"哥德"],[3954,"Rail Shooter"],[3955,"角色動作"],[3959,"輕度 Rogue"],[3964,"像素風格"],[3965,"巨作"],[3968,"物理"],[3978,"生存恐怖"],[3987,"歷史"],[3993,"戰鬥"],[4004,"復古"],[4026,"低容錯"],[4036,"跑酷"],[4046,"龍"],[4057,"魔法"],[4064,"驚悚"],[4085,"日本動畫"],[4094,"極簡主義"],[4102,"對戰競速"],[4106,"動作冒險"],[4115,"電馭叛客"],[4136,"搞笑"],[4137,"超人類主義"],[4145,"電影感"],[4150,"二戰"],[4155,"職業導向"],[4158,"帶狀捲軸動作"],[4161,"即時"],[4162,"Kids"],[4166,"氛圍"],[4168,"軍事"],[4172,"中世紀"],[4175,"擬真"],[4182,"單人"],[4184,"棋類"],[4190,"易上癮"],[4191,"3D"],[4195,"卡通風格"],[4202,"貿易"],[4231,"動作角色扮演"],[4234,"短片"],[4236,"打寶"],[4242,"影集"],[4252,"風格化"],[4255,"清版射擊"],[4291,"太空船"],[4295,"未來"],[4305,"色彩鮮艷"],[4325,"回合制戰鬥"],[4328,"城市營造"],[4342,"黑暗"],[4345,"鮮血"],[4364,"大戰略"],[4376,"Assassin"],[4400,"抽象"],[4434,"日系角色扮演"],[4474,"電腦角色扮演"],[4486,"自選冒險體驗"],[4508,"合作戰役"],[4520,"農場管理"],[4535,"矮人"],[4559,"快速反應事件"],[4562,"卡通"],[4598,"架空歷史"],[4604,"黑暗奇幻"],[4608,"劍術"],[4637,"俯視視角射擊"],[4667,"暴力"],[4684,"戰爭遊戲"],[4695,"經濟"],[4711,"值得重玩"],[4726,"可愛"],[4736,"2D 格鬥"],[4747,"自訂角色"],[4758,"雙搖桿射擊"],[4777,"華麗格鬥"],[4791,"俯視視角"],[4821,"機甲"],[4835,"六自由度"],[4840,"四人單機"],[4845,"資本主義"],[4852,"斯諾克"],[4878,"諧仿"],[4885,"彈幕"],[4947,"愛情"],[4975,"假 3D"],[4994,"海戰"],[5030,"反烏托邦"],[5055,"電競"],[5125,"程序生成"],[5154,"競分"],[5160,"恐龍"],[5179,"冷戰"],[5186,"心理"],[5228,"Blood"],[5230,"續作"],[5300,"創世神"],[5348,"模組"],[5350,"闔家"],[5363,"毀滅"],[5372,"陰謀"],[5379,"2D 平台"],[5382,"一戰"],[5390,"時間競速"],[5395,"3D 平台"],[5407,"效能測試"],[5411,"唯美"],[5432,"程式設計"],[5502,"駭客"],[5537,"平台解謎"],[5547,"競技場射擊"],[5608,"感性"],[5613,"推理"],[5652,"收集型平台"],[5673,"現代"],[5708,"重製"],[5711,"團隊導向"],[5716,"懸疑"],[5727,"棒球"],[5752,"機器人"],[5765,"槍械改造"],[5794,"科學"],[5796,"子彈時間"],[5851,"等角視角"],[5900,"步行模擬"],[5914,"網球"],[5923,"黑色幽默"],[5941,"重啟"],[5981,"採礦"],[6041,"馬匹"],[6052,"黑色"],[6054,"精靈"],[6129,"邏輯"],[6214,"鳥"],[6276,"庫存管理"],[6310,"外交"],[6378,"犯罪"],[6426,"選擇導向"],[6506,"3D 格鬥"],[6621,"彈珠檯"],[6625,"時空操控"],[6650,"裸露"],[6691,"90 年代"],[6702,"火星"],[6730,"玩家合作"],[6815,"手繪"],[6835,"撲克牌"],[6869,"非線性"],[6910,"海軍"],[6915,"武術"],[6948,"羅馬"],[6971,"多結局"],[7038,"高爾夫球"],[7107,"即時含暫停"],[7108,"派對"],[7178,"派對遊戲"],[7208,"女主人翁"],[7250,"線性"],[7309,"滑雪"],[7328,"保齡球"],[7332,"基地建設"],[7368,"單機多人"],[7423,"狙擊手"],[7432,"洛夫克拉夫特式"],[7481,"控制器"],[7556,"骰子"],[7569,"網格導向動作"],[7622,"越野"],[7702,"敘事"],[7743,"80 年代"],[7918,"Dwarf"],[7926,"人工智慧"],[7948,"原聲帶"],[8013,"軟體"],[8075,"TrackIR"],[8093,"小遊戲"],[8122,"關卡編輯"],[8253,"音樂動態生成"],[8369,"調查"],[8666,"奔跑"],[8945,"資源管理"],[9130,"Hentai"],[9157,"水底"],[9204,"沉浸模擬"],[9271,"交換卡牌"],[9541,"惡魔"],[9551,"戀愛模擬"],[9564,"狩獵"],[9592,"動態旁白"],[9626,"動物"],[9803,"雪"],[10235,"生活模擬"],[10383,"運輸"],[10397,"網路梗"],[10437,"益智問答"],[10617,"日本武士"],[10679,"時光旅行"],[10695,"團隊角色扮演"],[10808,"靈異"],[10816,"分割畫面"],[11014,"互動小說"],[11095,"競速魔王戰"],[11104,"載具對戰"],[11123,"僅滑鼠"],[11333,"惡人主角"],[11634,"維京"],[12057,"教學"],[12095,"色情內容"],[12190,"拳擊"],[12472,"管理"],[12686,"吸血鬼"],[13070,"接龍"],[13276,"坦克"],[13382,"射箭"],[13577,"航海"],[13782,"試驗性"],[13906,"遊戲開發"],[14139,"回合制戰術"],[14720,"懷舊"],[14906,"蓄意操控困難"],[15045,"飛行"],[15172,"Conversation"],[15277,"哲理"],[15564,"釣魚"],[15868,"越野機車賽"],[15954,"無聲主角"],[16094,"神話"],[16250,"賭博"],[16598,"太空模擬"],[16689,"時間管理"],[17015,"狼人"],[17305,"策略角色扮演"],[17337,"旅鼠"],[17389,"桌上遊戲"],[17770,"異步多人"],[17894,"貓"],[17927,"Pool"],[18594,"全動態影像"],[19568,"單車"],[19780,"潛水艇"],[19995,"黑色喜劇"],[20486,"狼"],[21006,"地底"],[21635,"語言學習"],[21725,"戰術角色扮演"],[21978,"虛擬實境"],[22602,"農業"],[22955,"迷你高爾夫"],[23491,"打掃"],[24003,"文字遊戲"],[25085,"觸控"],[25959,"武俠"],[26921,"政治模擬"],[27758,"聲控"],[28444,"雪板"],[29482,"類魂"],[30358,"自然"],[30927,"Fox"],[31275,"純文字"],[31579,"少女遊戲"],[32322,"牌組製作"],[33572,"麻將"],[35079,"工作模擬"],[37376,"方塊掉落"],[37799,"Combat Flight Simulator"],[40500,"Sexual Themes"],[42089,"突發驚嚇"],[42152,"對話導向"],[42329,"Coding"],[42804,"動作類 Rogue"],[44868,"LGBTQ+"],[46348,"動物園"],[47827,"摔角"],[49213,"橄欖球"],[52406,"邪教"],[56690,"軌道射擊"],[61357,"電子樂"],[71389,"拼字"],[87918,"農場模擬"],[91114,"商店經營"],[92092,"Jet"],[96359,"溜冰"],[97070,"暗殺"],[97376,"愜意"],[102530,"Elf"],[117648,"8 位元音樂"],[123332,"機車 / 腳踏車"],[129761,"全地形載具"],[150626,"遊戲"],[158638,"板球"],[176981,"大逃殺"],[180368,"信仰"],[189941,"純樂器"],[198631,"不可思議迷宮"],[198913,"摩托車"],[220585,"殖民模擬"],[252854,"極限單車"],[255534,"自動化"],[323922,"無雙"],[324176,"曲棍球"],[337964,"搖滾樂"],[353880,"刷寶射擊"],[363767,"Snooker"],[379975,"Clicker"],[454187,"傳統類 Rogue"],[507423,"狐狸"],[552282,"溫馨"],[560542,"遞增"],[603297,"硬體"],[615955,"放置"],[620519,"英雄射擊"],[723991,"逆彈幕"],[745697,"社交推理"],[760247,"仙俠"],[769306,"密室逃脫"],[776177,"360 全景影片"],[791774,"卡牌對戰"],[847164,"排球"],[856791,"非對稱 VR"],[889937,"裝飾"],[916648,"生物收集"],[1023537,"老式射擊"],[1084988,"自動對戰"],[1091588,"類 Rogue 牌組製作"],[1100686,"傳染病模擬"],[1100687,"汽機車模擬"],[1100688,"醫療模擬"],[1100689,"開放世界生存工藝"],[1199779,"撤離射擊"],[1220528,"嗜好模擬"],[1239876,"組織整理"],[1254546,"足球"],[1254552,"美式足球"],[1320952,"桌面夥伴"],[1352486,"水豚"]]);
+const STATUS = { new: "還沒玩過", playing: "進行中", idle: "半年沒碰", full: "全成就", done: "已破關", dropped: "不想玩了" };
+const FINISHED = new Set(["full", "done", "dropped"]);
+
+// ── 讀資料 ────────────────────────────────────────────
+const decode = b64 => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0))));
+
+function fromSteam(raw) {
+  const tagNames = new Map([...STEAM_TAGS, ...(raw.tagNames ? decode(raw.tagNames).response?.tags ?? [] : []).map(t => [t.tagid, t.name])]);
+  const store = new Map();
+  for (const chunk of raw.store) for (const item of decode(chunk).response?.store_items ?? []) store.set(item.id ?? item.appid, item);
+  const SOFTWARE = 6; // Steam 商店項目的類型：0 是遊戲、6 是軟體（例如桌布工具）
+  const games = decode(raw.owned).response.games.filter(g => store.get(g.appid)?.type !== SOFTWARE).map(g => {
+    const item = store.get(g.appid) ?? {};
+    const a = item.assets;
+    const ach = raw.achievements[g.appid];
+    return {
+      id: g.appid,
+      name: item.name || g.name || `App ${g.appid}`,
+      minutes: g.playtime_forever ?? 0,
+      last: g.rtime_last_played > DAY ? g.rtime_last_played : null,
+      done: ach?.[0], total: ach?.[1],
+      tags: (item.tags ?? []).slice().sort((x, y) => (y.weight ?? 0) - (x.weight ?? 0)).map(t => t.tagid),
+      poster: a?.library_capsule && a.asset_url_format
+        ? "https://shared.akamai.steamstatic.com/store_item_assets/" + a.asset_url_format.replace("${FILENAME}", a.library_capsule_2x ?? a.library_capsule)
+        : null,
+      image: a?.header && a.asset_url_format
+        ? "https://shared.akamai.steamstatic.com/store_item_assets/" + a.asset_url_format.replace("${FILENAME}", a.header)
+        : `https://cdn.cloudflare.steamstatic.com/steam/apps/${g.appid}/header.jpg`,
+    };
+  });
+  return { games, tagNames, syncedAt: raw.syncedAt, achievementsHidden: Boolean(raw.achievementsHidden), sample: false };
+}
+
+function sampleData() {
+  const now = Date.now() / 1000;
+  const tagNames = new Map([[122, "角色扮演"], [1664, "解謎"], [9, "策略"], [1716, "類 Rogue"], [19, "動作"], [599, "模擬"], [1625, "平台"], [699, "競速"], [1695, "開放世界"], [597, "休閒"], [1742, "劇情豐富"], [1666, "卡牌遊戲"]]);
+  const rows = [ // 名稱、分鐘、幾天前玩過、成就完成、成就總數、標籤
+    ["範例：長篇角色扮演", 1840, 6, 21, 58, [122, 1742, 1695]], ["範例：小品解謎", 0, null, null, null, [1664, 597]],
+    ["範例：城市模擬", 5210, 240, 34, 90, [599, 9]], ["範例：Rogue 卡牌", 960, 2, 18, 40, [1716, 1666]],
+    ["範例：平台動作", 130, 400, 5, 30, [1625, 19]], ["範例：街機競速", 75, 30, 0, 0, [699, 597]],
+    ["範例：開放世界冒險", 0, null, null, null, [1695, 19, 122]], ["範例：回合策略", 420, 90, 9, 45, [9, 599]],
+    ["範例：劇情解謎", 310, 15, 14, 16, [1664, 1742]], ["範例：動作 Rogue", 2600, 500, 50, 50, [1716, 19]],
+  ];
+  return { sample: true, syncedAt: null, tagNames, games: rows.map(([name, minutes, ago, done, total, tags], i) => ({
+    id: -1 - i, name, minutes, last: ago === null ? null : now - ago * DAY, done: done ?? undefined, total: total ?? undefined, tags, image: null, poster: null })) };
+}
+
+// ── 使用者自己的標記（只存在瀏覽器）──────────────────────
+let marks = {};
+try { marks = JSON.parse(localStorage.getItem("backlog-marks")) ?? {}; } catch {}
+function mark(id, field, value) {
+  const m = { ...marks[id], [field]: value, at: Date.now() };   // at：什麼時候改的，Mac 和 iPhone 同步時留比較新的
+  if (!value) delete m[field];
+  marks[id] = m;
+  saveMarks();
+  clearTimeout(markTimer);
+  markTimer = setTimeout(syncMarks, 1200);
+}
+const saveMarks = () => { try { localStorage.setItem("backlog-marks", JSON.stringify(marks)); } catch {} };
+
+// ── iPhone 版 ──
+// 放在 GitHub 上的網頁本身沒有任何個人資料。私人連結 # 後面是「Drive 程式的代號.鑰匙」，瀏覽器不會把這段送給 GitHub。
+const HOSTED = Boolean(window.STEAM_HOSTED);
+const readLink = text => { const m = /([A-Za-z0-9_-]{20,200})\.([0-9a-f]{64})/.exec(text ?? ""); return m && { url: `https://script.google.com/macros/s/${m[1]}/exec`, key: m[2], text: m[0] }; };
+const keep = (name, value) => { try { value === null ? localStorage.removeItem(name) : localStorage.setItem(name, value); } catch {} };
+const kept = name => { try { return localStorage.getItem(name); } catch { return null; } };
+const drive = () => HOSTED ? readLink(location.hash) ?? readLink(kept("backlog-link")) : window.STEAM_PHONE ?? null;
+let driveDown = false;
+async function askDrive(link, body) {   // 用純文字送出，瀏覽器才不會先送 Google 不支援的預檢請求
+  const res = await fetch(link.url, { method: "POST", credentials: "omit", body: JSON.stringify({ action: "sync", key: link.key, ...body }) });
+  return res.json();
+}
+
+// Mac 和 iPhone 透過 Google Drive 交換標記，iPhone 也在這裡拿新的遊戲庫。連不上時照常使用，下次再同步
+let markTimer, markBusy = false, markAgain = false;
+async function syncMarks() {
+  const link = drive();
+  if (!link) return;
+  if (markBusy) return void (markAgain = true);
+  markBusy = true;
+  for (const m of Object.values(marks)) m.at ??= 1;   // 同步功能出現以前的標記
+  let got = null;
+  try { got = await askDrive(link, { marks, since: HOSTED ? window.STEAM_RAW?.syncedAt ?? 0 : Number.MAX_SAFE_INTEGER }); } catch {}
+  driveDown = !got || (!got.ok && got.error !== "key");
+  if (got?.ok) {
+    let changed = false;
+    for (const [id, m] of Object.entries(got.marks)) if (m.at > (marks[id]?.at ?? 0)) { marks[id] = m; changed = true; }
+    saveMarks();
+    redraw ||= changed;
+    if (HOSTED) {
+      keep("backlog-link", link.text);
+      if (got.status) window.STEAM_STATUS = got.status;
+      if (got.data) { window.STEAM_RAW = fresh = got.data; keep("backlog-cache", JSON.stringify(got.data)); }
+    }
+    showChanges();
+  } else if (HOSTED && got?.error === "key") { keep("backlog-link", null); keep("backlog-cache", null); }   // 連結換過了，舊的資料也不留
+  markBusy = false;
+  if (markAgain) { markAgain = false; syncMarks(); }
+  return got;
+}
+function askForLink(title, text) {
+  document.querySelector("nav").hidden = true;
+  const input = el("input", { type: "text", autocomplete: "off", spellcheck: false, placeholder: "貼上私人連結", ariaLabel: "私人連結" });
+  const form = el("form", { className: "quiz-acts" }, input, el("button", { className: "go", textContent: "開啟" }));
+  form.addEventListener("submit", e => { e.preventDefault(); const link = readLink(input.value); if (link) { history.replaceState(null, "", `#${link.text}`); location.reload(); } else input.select(); });
+  $("setup").replaceChildren(el("h1", { textContent: title }), el("div", { className: "empty" }, el("p", { textContent: text }), form));
+  for (const v of ["setup", "today", "quiz", "library"]) $(v).hidden = v !== "setup";
+}
+async function openHosted() {
+  const link = drive();
+  if (!link) return askForLink("這個網頁需要私人連結", "請用 iPhone 相機掃描 Mac 上的 QR code，或把完整的私人連結貼在這裡。");
+  try { window.STEAM_RAW = JSON.parse(kept("backlog-cache")) ?? undefined; } catch {}
+  if (window.STEAM_RAW) start(fromSteam(window.STEAM_RAW));   // 先用上次的資料打開，再到 Drive 看有沒有新的
+  else { document.querySelector("nav").hidden = true; $("setup").replaceChildren(el("h1", { textContent: "正在讀取你的遊戲庫…" })); $("setup").hidden = false; }
+  const got = await syncMarks();
+  if (got?.error === "key") return askForLink("這個連結已經失效", "請用 Mac 上最新的 QR code，或貼上新的私人連結。");
+  if (!data) {
+    if (window.STEAM_RAW) { fresh = null; return start(fromSteam(window.STEAM_RAW)); }
+    return askForLink("讀不到遊戲庫", got?.ok ? "Google Drive 裡還沒有資料。請在 Mac 上執行一次「更新遊戲庫.command」。" : "連不上你的 Google Drive。請確認網路後重新打開，或再貼一次私人連結。");
+  }
+  paintSync();
+}
+
+// iPhone 上沒有 Steam 主程式，改開商店頁（有裝 Steam App 會由它接手）
+const steamLink = id => HOSTED ? `https://store.steampowered.com/app/${id}/` : `steam://nav/games/details/${id}`;
+const isHidden = g => Boolean(marks[g.id]?.hidden);
+const isIdleGame = g => g.tags.slice(0, 10).some(t => IDLE_TAGS.has(t));
+const shownGames = () => data.games.filter(g => !isHidden(g));   // 隱藏的遊戲不進推薦、類型和統計
+
+// ── 今天的測驗和頁面風格 ──────────────────────────────
+// day：哪一天做過（或跳過）測驗；theme：目前風格；tags：今天測出來的類型
+let today = {};
+try { today = JSON.parse(localStorage.getItem("backlog-today")) ?? {}; } catch {}
+function remember(change) {
+  today = { ...today, ...change };
+  try { localStorage.setItem("backlog-today", JSON.stringify(today)); } catch {}
+}
+const dayKey = () => new Date().toLocaleDateString("sv");   // 這台電腦的日期，例如 2026-12-22
+
+// 一款遊戲（或一組類型）屬於哪種風格；都沒有對應的標籤就回傳 null
+function themeOf(tags) {
+  let best = null, top = 0;
+  for (const [name, theme] of Object.entries(THEMES)) {
+    const score = tags.slice(0, 12).reduce((sum, t, i) => sum + (theme.tags[t] ?? 0) * (14 - i), 0);
+    if (score > top) { best = name; top = score; }
+  }
+  return best;
+}
+// 測驗答案本身偏向哪種風格
+function themeOfAnswers(chosen) {
+  const score = name => chosen.reduce((sum, a, q) => sum + Object.entries(quiz[q].answers[a].tags)
+    .reduce((s, [t, points]) => s + points * (THEMES[name].tags[t] ?? 0), 0), 0);
+  const best = Object.keys(THEMES).reduce((a, b) => score(b) > score(a) ? b : a);
+  return score(best) ? best : null;
+}
+// 推薦的前三款裡有兩款以上同風格就用它；三款都不一樣，或還沒有遊戲可推薦時，看測驗答案
+function themeForResult(result, chosen) {
+  const votes = result[0].games ? recommend(time, new Set(result.map(f => f.tag))).slice(0, 3).map(r => themeOf(r.g.tags)) : [];
+  const count = name => votes.filter(v => v === name).length;
+  const major = votes.find(v => v && count(v) > 1);
+  return { theme: major ?? themeOfAnswers(chosen) ?? document.documentElement.dataset.theme, votes: major ? count(major) : 0 };
+}
+// 圓形圖示；選單和右上角按鈕共用
+function disc(name) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), use = document.createElementNS(svg.namespaceURI, "use");
+  use.setAttribute("href", `#i-${name}`); svg.append(use);
+  const box = el("span", { className: "disc", ariaHidden: "true" }, svg);
+  box.style.setProperty("--disc", THEMES[name].disc);
+  box.style.color = THEMES[name].mark;
+  return box;
+}
+function paintLook(name) {
+  $("look").replaceChildren(disc(name), "換風格");
+  $("look").setAttribute("aria-label", `換風格，目前是${THEMES[name].name}`);
+}
+const ringOpen = () => !$("ring").hidden;
+function closeRing(refocus) {
+  $("ring").hidden = true; $("look").setAttribute("aria-expanded", false);
+  if (refocus) $("look").focus();
+}
+function paintOmen() {
+  const now = new Date(), day = Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+  const [text, original, source] = OMENS[day * 7 % OMENS.length];
+  $("omen").replaceChildren(...[el("blockquote", { textContent: text }), el("p", { lang: source.startsWith("尼采") ? "de" : "en", textContent: original }), el("figcaption", { textContent: source })]);
+}
+function openRing() {
+  const names = Object.keys(THEMES), now = () => document.documentElement.dataset.theme;
+  const tell = name => { $("hub").textContent = THEMES[name].name; };
+  $("wheel").replaceChildren(...names.map((name, i) => {
+    const b = el("button", { type: "button", ariaLabel: `${THEMES[name].name}，${THEMES[name].kind}`, title: THEMES[name].kind }, disc(name));
+    b.style.setProperty("--at", `${i * 360 / names.length}deg`);
+    b.setAttribute("aria-pressed", name === now());
+    b.addEventListener("pointerenter", () => tell(name));
+    b.addEventListener("pointerleave", () => tell(now()));
+    b.addEventListener("focus", () => tell(name));
+    b.addEventListener("click", () => {   // 換完不關閉，方便一個一個試
+      remember({ theme: name }); applyTheme(name); tell(name);
+      for (const other of $("wheel").children) other.setAttribute("aria-pressed", other === b);
+    });
+    return b;
+  }));
+  tell(now());
+  $("ring").hidden = false; $("look").setAttribute("aria-expanded", true);
+  $("wheel").children[names.indexOf(now())].focus({ focusVisible: false });
+}
+function applyTheme(name) {
+  const change = () => {
+    document.documentElement.dataset.theme = name;
+    paintLook(name);
+    glow.look(Object.keys(THEMES).indexOf(name));
+    life.reset();
+    paintOmen();
+    $("tint").content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();   // 手機狀態列的顏色
+  };
+  if (document.documentElement.dataset.theme === name) return;
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return change();
+  document.startViewTransition(change).ready.catch(() => {});   // 分頁在背景時瀏覽器會略過動畫，風格還是會換
+}
+
+// ── 推導 ──────────────────────────────────────────────
+function autoStatus(g) {
+  if (g.total && g.done === g.total) return "full";
+  if (!g.minutes) return "new";
+  return g.last && Date.now() / 1000 - g.last > 180 * DAY ? "idle" : "playing";
+}
+const statusOf = g => marks[g.id]?.status ?? autoStatus(g);
+function autoLength(g) {
+  let sum = 0, weight = 0;
+  g.tags.slice(0, 10).forEach((t, i) => {
+    for (const len of [1, 2, 3]) if (TAG_LENGTH[len].includes(t)) { sum += len * (10 - i); weight += 10 - i; }
+  });
+  return weight ? sum / weight : null;
+}
+const lengthOf = g => marks[g.id]?.length ?? autoLength(g);
+const lengthText = n => n === null ? "不確定" : LENGTHS[Math.round(n)];
+const hours = m => m < 60 ? `${m} 分鐘` : `${(m / 60).toLocaleString("zh-TW", { maximumFractionDigits: m < 600 ? 1 : 0 })} 小時`;
+function ago(t) {
+  const d = Math.floor((Date.now() / 1000 - t) / DAY);
+  return d < 1 ? "今天" : d < 31 ? `${d} 天前` : d < 365 ? `${Math.floor(d / 30.4)} 個月前` : `${Math.floor(d / 365)} 年前`;
+}
+
+function recommend(time, picked) {
+  return shownGames().filter(g => !FINISHED.has(statusOf(g))).map(g => {
+    const status = statusOf(g), len = lengthOf(g), why = [];
+    const hits = g.tags.slice(0, 12).filter(t => picked.has(t));
+    if (picked.size && !hits.length) return null;
+    let score = 35 * (picked.size ? hits.length / picked.size : 0);
+    if (hits.length) why.push(`符合你想玩的${hits.map(t => data.tagNames.get(t)).join("、")}`);
+    if (len === null) { score += 15; why.push("不確定適合玩多久"); }
+    else {
+      const gap = len - time.want;
+      const fit = Math.max(0, 1 - Math.abs(gap) / (gap > 0 ? 1.4 : 2));
+      score += 40 * fit;
+      why.push(`${marks[g.id]?.length ? "你標記" : "估計"}一次適合玩 ${lengthText(len)}`);
+    }
+    if (g.total && g.done / g.total >= .6) { score += 14; why.push(`成就 ${g.done}/${g.total}，快收尾了`); }
+    if (status === "new") { score += 12; why.push("買了還沒玩過"); }
+    else if (status === "idle") { score += 8; why.push(`玩了 ${hours(g.minutes)}，${ago(g.last)}就停了`); }
+    else if (g.minutes) { score += g.last ? 14 : 10; why.push(`已經玩了 ${hours(g.minutes)}${g.last ? `，上次是${ago(g.last)}` : ""}`); }
+    return { g, score, why };
+  }).filter(Boolean).sort((a, b) => b.score - a.score || a.g.id - b.g.id);
+}
+
+// ── 畫面 ──────────────────────────────────────────────
+function el(tag, props = {}, ...kids) {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids.filter(k => k !== null));
+  return n;
+}
+function picture(g, className, sources) {
+  const box = el("div", { className });
+  const next = () => {
+    const src = sources.shift();
+    if (!src) return box.replaceChildren(g.name.replace("範例：", "").slice(0, 1));
+    const img = el("img", { alt: "", loading: "lazy", src });
+    img.addEventListener("error", next);
+    box.replaceChildren(img);
+  };
+  next();
+  return box;
+}
+const cover = g => picture(g, "cover", [g.image].filter(Boolean));
+
+let data, time = TIMES[1], picked = new Set(), offset = 0, allGenres = false;
+
+// 還沒玩完的遊戲裡，每種類型各有幾款
+function genreCounts() {
+  const counts = new Map();
+  if (!data) return counts;
+  for (const g of shownGames()) if (!FINISHED.has(statusOf(g)))
+    for (const t of g.tags.slice(0, 12)) if (!NOT_GENRE.has(t) && data.tagNames.has(t)) counts.set(t, (counts.get(t) ?? 0) + 1);
+  return counts;
+}
+
+// 排出這次的題目：抽 SIDE_COUNT 題不直接的題目，插在一般題目之間，盡量不抽到上次出現過的
+function makeQuiz(last = []) {
+  const shuffled = SIDE_QUIZ.map(q => ({ q, order: (q.always ? 0 : last.includes(q) ? 2 : 1) + Math.random() }));
+  const side = shuffled.sort((a, b) => a.order - b.order).slice(0, SIDE_COUNT).map(s => s.q);
+  return QUIZ.flatMap((q, i) => side[i] ? [q, side[i]] : [q]);
+}
+
+// 測驗結果：最多三種，分數要接近第一名。有遊戲庫的類型資料時，只從庫裡有的類型選
+function quizResult(chosen) {
+  const counts = genreCounts(), found = new Map();
+  chosen.forEach((a, q) => {
+    for (const [tag, points] of Object.entries(quiz[q].answers[a].tags)) {
+      const t = Number(tag);
+      if (counts.size && !counts.has(t)) continue;
+      const f = found.get(t) ?? { tag: t, score: 0, why: [], games: counts.get(t) ?? 0 };
+      f.score += points; f.why.push(quiz[q].answers[a].why ?? quiz[q].answers[a].text);
+      found.set(t, f);
+    }
+  });
+  const list = [...found.values()].sort((a, b) => b.score - a.score || b.games - a.games);
+  return list.filter(f => f.score >= list[0].score / 2).slice(0, 3);
+}
+
+let quiz = makeQuiz(), quizStep = 0, quizAnswers = [];
+function restartQuiz() { quiz = makeQuiz(quiz); quizStep = 0; quizAnswers = []; renderQuiz(); }
+function renderQuiz() {
+  const box = $("quiz"), title = text => el("h1", { textContent: text, tabIndex: -1 });
+  const button = (className, textContent, onClick) => {
+    const b = el("button", { type: "button", className, textContent });
+    b.addEventListener("click", onClick);
+    return b;
+  };
+  const go = step => { quizStep = step; renderQuiz(); };
+  const leave = () => show(data ? "today" : "setup");
+  const nameOf = t => data?.tagNames.get(t) ?? STEAM_TAGS.get(t);
+  const daily = data && today.day !== dayKey();
+  if (quizStep < quiz.length) {
+    const { ask, answers } = quiz[quizStep];
+    box.replaceChildren(
+      el("div", { className: "steps", ariaHidden: "true" }, ...quiz.map((_, i) => el("i", { className: i <= quizStep ? "on" : "" }))),
+      el("p", { className: "note", textContent: `${daily ? "今天的小測驗，" : ""}第 ${quizStep + 1} 題，共 ${quiz.length} 題` }),
+      title(ask),
+      el("div", { className: "answers" }, ...answers.map((a, i) =>
+        button(quizAnswers[quizStep] === i ? "was" : "", a.text, () => { quizAnswers[quizStep] = i; go(quizStep + 1); }))),
+      el("div", { className: "quiz-acts" }, quizStep ? button("link", "上一題", () => go(quizStep - 1)) : null, button("link", daily ? "今天先跳過" : "離開測驗", leave)));
+  } else {
+    const result = quizResult(quizAnswers), again = button("link", "重新測驗", restartQuiz);
+    const look = result.length ? themeForResult(result, quizAnswers) : null;
+    if (look) {
+      remember({ day: data ? dayKey() : null, theme: look.theme, tags: result.map(f => f.tag) });
+      applyTheme(look.theme);
+    }
+    const lookName = look && `「${THEMES[look.theme].name}」風格`;
+    const lookText = look && (look.votes ? `推薦的前三款裡有 ${look.votes} 款是${THEMES[look.theme].kind}類，頁面換成${lookName}。` : `你的答案偏向${THEMES[look.theme].kind}類，頁面換成${lookName}。`);
+    if (result.length) box.replaceChildren(...[
+      title(`今天適合你的是${result.map(f => nameOf(f.tag)).join("、")}`),
+      el("ul", { className: "result" }, ...result.map(f => el("li", {}, el("b", { textContent: nameOf(f.tag) }),
+        el("span", { textContent: `因為你選了${f.why.map(w => `「${w}」`).join("")}${f.games ? `，遊戲庫裡有 ${f.games} 款還沒玩完` : ""}` })))),
+      el("p", { textContent: lookText }),
+      result[0].games ? null : el("p", { className: "note", textContent: data ? "這次沒有讀到遊戲的類型，再執行一次「更新遊戲庫」後，就能直接推薦遊戲。" : "連結 Steam 之後，就能從你的遊戲庫裡直接推薦遊戲。" }),
+      el("div", { className: "quiz-acts" }, result[0].games ? button("go", "用這些類型推薦遊戲", () => {
+        picked = new Set(result.map(f => f.tag)); offset = 0; leave();
+      }) : button("go", data ? "回到今天玩什麼" : "連結 Steam", leave), again)].filter(Boolean));
+    else box.replaceChildren(
+      title("你的遊戲庫裡沒有符合這些答案的類型"),
+      el("p", { className: "note", textContent: "換幾個答案再試一次，或直接回去自己選類型。" }),
+      el("div", { className: "quiz-acts" }, again, button("link", "回去選類型", leave)));
+  }
+  box.querySelector("h1").focus({ preventScroll: true });
+  scrollTo(0, 0);
+}
+
+function renderToday() {
+  $("times").replaceChildren(...TIMES.map(t => {
+    const b = el("button", { className: "chip", textContent: t.label });
+    b.setAttribute("aria-pressed", t === time);
+    b.addEventListener("click", () => { time = t; offset = 0; renderToday(); $("times").children[TIMES.indexOf(t)].focus(); });
+    return b;
+  }));
+  const counts = genreCounts();
+  for (const t of picked) if (!counts.has(t)) counts.set(t, 0);
+  const genres = [...counts].sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+  const shown = genres.filter(([t], i) => allGenres || i < 16 || picked.has(t));
+  $("genres").replaceChildren(...shown.map(([t, n]) => {
+    const b = el("button", { className: "chip" }, data.tagNames.get(t), el("small", { textContent: n }));
+    b.dataset.tag = t;
+    b.setAttribute("aria-pressed", picked.has(t));
+    b.addEventListener("click", () => { picked.has(t) ? picked.delete(t) : picked.add(t); offset = 0; renderToday(); $("genres").querySelector(`[data-tag="${t}"]`)?.focus(); });
+    return b;
+  }));
+  if (!genres.length) $("genres").append(el("span", { className: "note", textContent: "這次沒有讀到類型資料，請再執行一次「更新遊戲庫」。" }));
+  if (genres.length > 16) {
+    const b = el("button", { className: "link", textContent: allGenres ? "收合" : `顯示全部 ${genres.length} 種` });
+    b.addEventListener("click", () => { allGenres = !allGenres; renderToday(); });
+    $("genres").append(b);
+  }
+  const list = recommend(time, picked);
+  if (offset >= list.length) offset = 0;
+  $("next").hidden = list.length <= 3;
+  $("picks").replaceChildren(...list.slice(offset, offset + 3).map(({ g, why }) => {
+    const skip = el("button", { className: "link", textContent: "不想玩了" });
+    skip.addEventListener("click", () => { mark(g.id, "status", "dropped"); renderToday(); });
+    return el("article", { className: "pick" }, cover(g), el("div", { className: "body" },
+      el("h3", { textContent: g.name }), el("ul", {}, ...why.map(w => el("li", { textContent: w }))),
+      el("div", { className: "acts" }, data.sample ? null : el("a", { className: "go", href: steamLink(g.id), textContent: "在 Steam 開啟" }), skip)));
+  }));
+  if (!list.length) $("picks").append(el("p", { className: "empty", textContent: picked.size ? "遊戲庫裡沒有符合這個類型、又還沒玩完的遊戲。少選一個類型試試。" : "沒有可以推薦的遊戲，你的待玩清單清空了。" }));
+}
+
+const isFinished = g => ["full", "done"].includes(statusOf(g));
+function renderHero() {
+  const games = shownGames();
+  const total = Math.round(games.reduce((s, g) => s + g.minutes, 0) / 60);
+  const played = games.filter(g => g.minutes).length;
+  $("hero").replaceChildren(
+    el("h1", { textContent: "你總共玩了" }),
+    el("div", { className: "huge", textContent: total.toLocaleString("zh-TW") }),
+    el("h1", { textContent: `小時，花在 ${played.toLocaleString("zh-TW")} 款遊戲上` }),
+    el("ul", { className: "facts" },
+      el("li", { textContent: `${games.length - played} 款還沒玩過` }),
+      el("li", { textContent: `${games.filter(isFinished).length} 款破關或全成就` })));
+}
+function gameCard(g, rank) {
+  const m = g.minutes, short = m < 60;
+  const time = el("div", { className: "time" }, short ? String(m) : Math.round(m / 60).toLocaleString("zh-TW"), el("small", { textContent: short && m ? " 分鐘" : " 小時" }));
+  const rate = el("div", { className: "rate" });
+  if (g.total) {
+    const pct = Math.floor(g.done / g.total * 100), fill = el("i");
+    fill.style.width = `${pct}%`;
+    rate.append(el("span", { className: "bar" }, fill), el("b", { textContent: `${pct}%` }), el("small", { textContent: "成就完成率" }));
+  } else rate.append(el("small", { style: "margin:0", textContent: g.total === 0 ? "這款沒有成就" : m ? (data.achievementsHidden ? "成就未公開" : "成就無資料") : "還沒開始" }));
+  const status = statusOf(g);
+  const card = el("button", { className: `game${rank === 1 ? " first" : ""}`, type: "button" },
+    picture(g, "poster", [g.poster, g.image].filter(Boolean)),
+    rank ? el("span", { className: "rank", textContent: rank }) : null,
+    FINISHED.has(status) ? el("span", { className: "badge", textContent: STATUS[status] }) : null,
+    el("div", { className: "stats" }, el("div", { className: "title", textContent: g.name }), time, rate));
+  card.dataset.id = g.id;
+  if (editing) {
+    const state = el("span", { className: "pin" });
+    const paint = () => {
+      card.setAttribute("aria-pressed", isHidden(g));
+      state.textContent = isHidden(g) ? "已隱藏" : isIdleGame(g) ? "掛機類" : "";
+    };
+    card.append(state);
+    card.addEventListener("click", () => { mark(g.id, "hidden", !isHidden(g)); paint(); renderEditBar(); });
+    paint();
+  } else card.addEventListener("click", () => openDetail(g));
+  return card;
+}
+
+// 編輯遊戲庫：點一下遊戲就隱藏或恢復，馬上儲存
+let editing = false;
+function setEditing(on) { editing = on; renderLibrary(); scrollTo(0, 0); $(on ? "edit-done" : "edit").focus({ preventScroll: true }); }
+function renderEditBar() {
+  const hidden = data.games.filter(isHidden).length, idle = data.games.filter(g => isIdleGame(g) && !isHidden(g)).length;
+  $("hero").parentElement.hidden = editing;
+  $("edit").hidden = editing;
+  $("edit").textContent = hidden ? `編輯遊戲庫（已隱藏 ${hidden} 款）` : "編輯遊戲庫";
+  $("edit-bar").hidden = !editing;
+  $("edit-count").textContent = `已隱藏 ${hidden} 款`;
+  $("hide-idle").textContent = idle ? `隱藏全部掛機類（${idle} 款）` : data.games.some(g => g.tags.length) ? "沒有其他掛機類遊戲" : "還沒讀到類型，找不出掛機類";
+  $("hide-idle").disabled = !idle;
+}
+function openDetail(g) {
+  const fill = (id, options, value, field) => {
+    $(id).replaceChildren(...options.map(([v, t]) => el("option", { value: v, textContent: t })));
+    $(id).value = value;
+    $(id).onchange = () => mark(g.id, field, field === "length" ? Number($(id).value) : $(id).value);
+  };
+  $("d-name").textContent = g.name;
+  $("d-info").textContent = [g.minutes ? `玩了 ${hours(g.minutes)}` : "還沒玩過", g.last ? `上次是 ${ago(g.last)}` : null, g.total ? `成就 ${g.done}/${g.total}` : null].filter(Boolean).join("，");
+  fill("d-status", [["", `自動：${STATUS[autoStatus(g)]}`], ["playing", STATUS.playing], ["done", STATUS.done], ["dropped", STATUS.dropped]], marks[g.id]?.status ?? "", "status");
+  fill("d-length", [["", `估計：${lengthText(autoLength(g))}`], ...Object.entries(LENGTHS)], marks[g.id]?.length ?? "", "length");
+  $("d-open").hidden = data.sample;
+  $("d-open").href = steamLink(g.id);
+  $("d-hide").onclick = () => { mark(g.id, "hidden", true); $("detail").close(); };
+  $("detail").onclose = () => { renderLibrary(); document.querySelector(`.game[data-id="${g.id}"]`)?.focus({ preventScroll: true }); };
+  $("detail").showModal();
+}
+function renderLibrary() {
+  renderHero(); renderEditBar();
+  const q = $("q").value.trim().toLowerCase(), f = $("f-status").value, sort = $("sort").value, rate = g => g.total ? g.done / g.total : -1;
+  const by = { last: (a, b) => (b.last ?? 0) - (a.last ?? 0), time: (a, b) => b.minutes - a.minutes, ach: (a, b) => rate(b) - rate(a), name: () => 0 }[sort];
+  const list = (editing ? data.games : shownGames()).filter(g => g.name.toLowerCase().includes(q) && (!f || statusOf(g) === f))
+    .sort((a, b) => (editing ? isIdleGame(b) - isIdleGame(a) : 0) || by(a, b) || a.name.localeCompare(b.name, "zh-Hant"));
+  const ranked = sort === "time" && !q && !f && !editing;   // 前五名只在完整的時數排行顯示
+  $("rows").replaceChildren(...list.map((g, i) => gameCard(g, ranked && i < 5 && g.minutes ? i + 1 : null)));
+  $("count").textContent = list.length ? "" : "沒有符合條件的遊戲";
+}
+
+function show(view) {
+  editing = false;
+  if (data && view !== "quiz" && today.day !== dayKey()) remember({ day: dayKey(), tags: [] });   // 沒做完就離開，今天不再問
+  document.body.classList.toggle("replay", view === "library");
+  glow.use(view === "library" ? "library" : "main");
+  for (const v of ["setup", "today", "quiz", "library"]) $(v).hidden = v !== view;
+  for (const b of document.querySelectorAll("nav button")) b.dataset.view === view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
+  paintOmen();   // 頁面開著過夜，換頁時也會換成當天的句子
+  if (fresh && ["today", "library"].includes(view)) { data = fromSteam(fresh); fresh = null; paintSync(); }
+  if (view === "today") renderToday();
+  if (view === "library") renderLibrary();
+  if (view === "quiz") restartQuiz();
+}
+// 右上角的更新時間。自動更新失敗時，資料還是上一次的，在這裡說明原因
+const SYNC_ERRORS = {
+  network: "連不上 Steam", limit: "Steam 暫時限制查詢", private: "Steam 沒有回傳遊戲，請確認「遊戲詳細資料」是公開的",
+  key: "Steam 不接受金鑰，請重新設定", keychain: "讀不到鑰匙圈裡的金鑰", write: "資料檔寫不進去",
+};
+function paintSync() {
+  if (data.sample) return void ($("sync").textContent = "尚未連結 Steam");
+  const at = new Date(data.syncedAt * 1000).toLocaleString("zh-TW", { dateStyle: "medium", timeStyle: "short" }), status = window.STEAM_STATUS;
+  const trouble = driveDown && HOSTED ? "，現在連不上 Google Drive" : !window.STEAM_AUTO && !HOSTED ? "" : !status ? "，讀不到自動更新的結果"
+    : !status.ok && status.at > data.syncedAt ? `，之後的自動更新沒有成功：${SYNC_ERRORS[status.code] ?? "原因不明"}`
+    : Date.now() / 1000 - Math.max(status.at, data.syncedAt) > 2 * DAY ? "，自動更新超過兩天沒有執行"
+    : status.phone === 0 && !HOSTED ? "，Google Drive 沒有更新成功" : "";
+  const hidden = !trouble && data.achievementsHidden ? "，成就被 Steam 隱私設定擋住：「遊戲詳細資料」沒有公開" : "";
+  $("sync").textContent = `${at} 更新${trouble}${hidden}`;
+}
+
+// 開啟每天自動更新後，資料放在另一個資料夾，位置寫在 data/auto.js
+const loadFile = url => new Promise(done => {
+  const s = el("script", { src: url });
+  s.onload = s.onerror = () => { s.remove(); done(); };
+  document.head.append(s);
+});
+async function readLatest() {   // 傳回比畫面上更新的資料，沒有就傳回 null
+  if (!window.STEAM_AUTO) return null;
+  const stamp = `?${Date.now()}`, shown = window.STEAM_RAW;
+  await loadFile(`${window.STEAM_AUTO}status.js${stamp}`);
+  if (shown && data && !data.sample && !(window.STEAM_STATUS?.ok && window.STEAM_STATUS.at > data.syncedAt + 5)) return null;
+  await loadFile(`${window.STEAM_AUTO}steam-data.js${stamp}`);
+  if (shown && !(window.STEAM_RAW.syncedAt > shown.syncedAt)) window.STEAM_RAW = shown;
+  return window.STEAM_RAW !== shown ? window.STEAM_RAW : null;
+}
+// 網頁一直開著時，切回來或每隔 10 分鐘看一次有沒有新資料。正在測驗、編輯、打字、看遊戲細節或玩小遊戲時先不動
+let fresh = null, checking = false, redraw = false;
+function showChanges() {
+  const at = document.activeElement, view = ["today", "library"].find(v => !$(v).hidden);
+  if (!data || !(fresh || redraw) || !view || editing || $("detail").open || life.busy() || at?.matches("input, select, #rows *, #picks *, #genres *")) return;
+  if (fresh) data = fromSteam(fresh);
+  fresh = null;
+  redraw = false;
+  const counts = genreCounts();
+  picked = new Set([...picked].filter(t => counts.has(t)));
+  view === "today" ? renderToday() : renderLibrary();
+}
+async function refresh() {
+  if (!data || data.sample || document.hidden || checking) return;
+  checking = true;
+  if (HOSTED) await syncMarks();
+  else { syncMarks(); fresh = await readLatest() ?? fresh; }
+  checking = false;
+  showChanges();
+  paintSync();
+}
+
+function start(d) {
+  data = d;
+  document.querySelector("nav").hidden = false;
+  $("banner").hidden = !d.sample;
+  paintSync();
+  if (today.day !== dayKey()) return show("quiz");   // 每天第一次打開，先做小測驗
+  const counts = genreCounts();
+  picked = new Set((today.tags ?? []).filter(t => counts.has(t)));
+  show("today");
+}
+
+$("f-status").append(el("option", { value: "", textContent: "全部狀態" }), ...Object.entries(STATUS).map(([v, t]) => el("option", { value: v, textContent: t })));
+for (const b of document.querySelectorAll("nav button")) b.addEventListener("click", () => show(b.dataset.view));
+for (const id of ["quiz-entry", "setup-quiz"]) $(id).addEventListener("click", () => show("quiz"));
+$("look").addEventListener("click", () => ringOpen() ? closeRing() : openRing());
+document.addEventListener("pointerdown", e => { if (ringOpen() && !$("look-box").contains(e.target)) closeRing(); });
+$("look-box").addEventListener("focusout", e => { if (e.relatedTarget && !$("look-box").contains(e.relatedTarget)) closeRing(); });
+$("look-box").addEventListener("keydown", e => { if (e.key === "Escape" && ringOpen()) closeRing(true); });
+$("ring").addEventListener("keydown", e => {
+  const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], all = [...$("wheel").children];
+  if (!step) return;
+  e.preventDefault();
+  all.at((all.indexOf(document.activeElement) + step) % all.length).focus();
+});
+$("next").addEventListener("click", () => { offset += 3; renderToday(); });
+$("try-sample").addEventListener("click", () => start(sampleData()));
+$("q").addEventListener("input", renderLibrary);
+$("f-status").addEventListener("change", renderLibrary);
+$("sort").addEventListener("change", renderLibrary);
+$("edit").addEventListener("click", () => setEditing(true));
+$("edit-done").addEventListener("click", () => setEditing(false));
+$("hide-idle").addEventListener("click", () => { for (const g of data.games) if (isIdleGame(g)) mark(g.id, "hidden", true); renderLibrary(); });
+
+// ── 流動的顏料與油膜 ──────────────────────────────────
+// 乳白、薰衣草紫、灰藍和洋紅的顏料互相捲動；越靠近邊緣膜越薄，像海面油膜一樣泛出虹彩。
+const onlyHeight = width => matchMedia("(pointer: coarse)").matches && innerWidth === width;
+const glow = (() => {
+  const canvas = $("glow"), gl = canvas.getContext("webgl2", { antialias: false, alpha: false });
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  // 顏料積在哪裡：x、y 是視窗比例（左下為原點），第三個數字是範圍
+  const POOLS = {
+    main: [1.03, 1.04, .46, -.03, -.05, .36],
+    library: [1.03, 1.0, .6, -.04, -.05, .3],
+  };
+  const SHADER = `#version 300 es
+precision highp float;
+uniform vec2 size; uniform float time; uniform vec3 pools[2]; uniform int look;
+out vec4 color;
+float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p); f = f * f * f * (f * (f * 6. - 15.) + 10.);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+}
+float fbm(vec2 p) {
+  float v = 0., a = .5;
+  for (int i = 0; i < 5; i++) { v += a * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.3; a *= .5; }
+  return v;
+}
+// 黏膜：撒滿會慢慢漂動的圓洞，洞和洞之間剩下的就是拉絲。正值在膜上，負值在洞裡
+float web(vec2 p, float hole) {
+  vec2 cell = floor(p), f = fract(p);
+  float d = 9.;
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec2 g = vec2(x, y), id = cell + g;
+    float a = hash(id), b = hash(id + 17.3);
+    vec2 at = g + .5 + .34 * vec2(sin(time * .11 + a * 6.28), cos(time * .09 + b * 6.28)) - f;
+    d = min(d, length(at) - hole * (.62 + .62 * b));
+  }
+  return d;
+}
+void main() {
+  float unit = min(size.x, size.y * 1.35);
+  vec2 uv = gl_FragCoord.xy / size, p = gl_FragCoord.xy / unit * 2.3;
+  float t = time * .015;
+  // 一層推著一層，捲出大理石紋
+  vec2 q = vec2(fbm(p + vec2(0., t)), fbm(p + vec2(5.2, 1.3 - t * .8)));
+  vec2 s = vec2(fbm(p + 3.4 * q + vec2(1.7 - t, 9.2)), fbm(p + 3.4 * q + vec2(8.3, 2.8 + t * 1.2)));
+  float f = fbm(p + 3.2 * s + t * .5);
+  float vein = 1. - abs(2. * fbm(p * 1.5 + 4.2 * s - t) - 1.);
+
+  // 顏料：灰藍 → 長春花藍 → 薰衣草紫 → 乳白，再抹上洋紅
+  vec3 paint = mix(vec3(.10, .09, .30), vec3(.30, .36, .82), smoothstep(.2, .55, f));
+  paint = mix(paint, vec3(.68, .58, .95), smoothstep(.38, .72, s.x));
+  paint = mix(paint, vec3(.93, .22, .72), smoothstep(.52, .74, q.y + .22 * (f - .5)) * .85);
+  paint = mix(paint, vec3(.96, .93, 1.), smoothstep(.72, .98, vein) * smoothstep(.36, .56, s.y) * .8);
+
+  // 顏料積在角落，岸線跟著流動扭曲
+  float pool = 0.;
+  for (int i = 0; i < 2; i++) {
+    vec2 d = (uv - pools[i].xy) * size / max(size.x, size.y);
+    pool = max(pool, 1. - length(d) / pools[i].z);
+  }
+  float depth = pool + ((s.x - .5) * .8 + (f - .5) * .5) * smoothstep(-.45, .25, pool);
+  float body = smoothstep(.16, .46, depth), film = smoothstep(.0, .2, depth) * (1. - smoothstep(.28, .6, depth) * .8);
+
+  // 油膜：厚度決定顏色，一圈一圈的干涉色
+  float thick = depth * 4.2 + f * 2. + s.y * 1.2;
+  vec3 sheen = vec3(.56, .42, .66) + vec3(.44, .40, .32) * cos(6.2832 * (thick * vec3(1., 1.12, 1.25) + vec3(.0, .42, .66)));
+
+  // 用高低差打光，做出濕亮的立體感
+  float height = f + .5 * s.x + .4 * q.x;
+  vec3 n = normalize(vec3(-dFdx(height) * unit * .026, -dFdy(height) * unit * .026, 1.));
+  float shine = pow(max(dot(n, normalize(vec3(-.35, .55, .75))), 0.), 40.);
+  float lit = .5 + .52 * max(dot(n, normalize(vec3(-.4, .6, .6))), 0.);
+
+  vec3 col;
+  if (look == 1) {         // 午後日光：米白紙上的淡彩水暈
+    vec3 wash = mix(vec3(1., .83, .74), vec3(.98, .74, .83), smoothstep(.35, .62, s.x));
+    wash = mix(wash, vec3(.80, .76, .97), smoothstep(.42, .66, q.y));
+    wash = mix(wash, vec3(.76, .89, .97), smoothstep(.5, .72, f) * .8);
+    float wet = smoothstep(-.2, .5, depth);
+    float rim = smoothstep(.02, .1, depth) * (1. - smoothstep(.1, .24, depth));   // 水彩乾掉時顏色較深的邊
+    col = mix(vec3(.984, .953, .925), wash, wet * .85) - rim * vec3(.03, .07, .04);
+    col = mix(col, vec3(1., .985, .97), smoothstep(.75, .98, vein) * wet * .55);
+  } else if (look == 2) {  // 森夜鎏金：墨綠大理石紋，裂縫裡有金線
+    vec3 ink = mix(vec3(.012, .06, .05), vec3(.03, .24, .19), smoothstep(.25, .6, f));
+    ink = mix(ink, vec3(.10, .42, .36), smoothstep(.45, .75, s.x) * .8);
+    col = mix(vec3(.020, .066, .055), ink * lit * 1.25, smoothstep(-.1, .4, depth));
+    float gold = smoothstep(.90, .985, vein) * smoothstep(.0, .35, depth);
+    gold += .55 * smoothstep(.1, .16, depth) * (1. - smoothstep(.16, .24, depth));
+    col = mix(col, vec3(.93, .71, .33) * (.55 + .7 * lit), clamp(gold, 0., 1.) * .8 * smoothstep(.02, .3, pool)) + shine * .05 * body;
+  } else if (look == 3) {  // 藍圖：等高線和方格，越靠角落越清楚
+    vec2 slow = p * .75 + 1.1 * q + t;
+    float level = (noise(slow) + .45 * noise(slow * 2.1 + 4.)) * 17., w = fwidth(level);
+    float line = 1. - smoothstep(.0, 1.4, abs(fract(level - .5) - .5) / max(w, .0001));
+    float major = 1. - smoothstep(.0, 2.4, abs(fract(level / 5. - .5) - .5) * 5. / max(w, .0001));
+    vec2 cell = abs(fract(gl_FragCoord.xy / unit * 16. - .5) - .5) * unit / 16.;
+    float grid = 1. - smoothstep(.4, 1.2, min(cell.x, cell.y));
+    float near = smoothstep(-.3, .4, pool);
+    col = mix(vec3(.082, .224, .706), vec3(.11, .30, .86), near * .8);
+    col += grid * .045 + max(line * .32, major * .7) * mix(.05, .8, near);
+  } else if (look == 4) {  // 霧中暗房：灰色煙霧，深處透出暗紅
+    float smoke = smoothstep(.25, .8, f * .6 + s.x * .5) * smoothstep(-.3, .5, depth);
+    col = vec3(.039, .039, .043) + vec3(.40, .39, .39) * smoke * lit * mix(.6, 1., smoothstep(-.1, .3, pool));
+    col = mix(col, vec3(.62, .05, .03) * (.35 + f), smoothstep(.12, .7, depth) * smoothstep(.42, .7, vein) * .85);
+    col += (hash(gl_FragCoord.xy + floor(time * 8.)) - .5) * .035;   // 底片顆粒
+  } else {                 // 暗夜油彩：拉開的虹彩黏膜，只留在濃稠的角落，不往外牽絲
+    vec2 lo = vec2(noise(p * .62 + t), noise(p * .62 + vec2(7.3, 2.1) - t));    // 只用大而緩的扭曲，洞才會保持圓潤
+    vec2 flow = mat2(.80, -.60, .60, .80) * (p + 1.9 * (lo - .5));
+    float ribbon = sin(flow.y * 2.7 + lo.x * 4. + 1.2);                       // 一條一條甩開的薄膜
+    float spread = clamp(pool * 1.1 + .17 + .24 * ribbon * smoothstep(-.7, .2, pool), 0., 1.);   // 1 是濃稠、0 是全部破掉
+    vec2 pull = flow * vec2(1.05, 1.9);                                       // 往一個方向拉長，洞變成橢圓
+    float big = web(pull * 1.05, mix(.98, .50, smoothstep(.0, .8, spread))), small = web(pull * 2.9 + 9., mix(.74, .30, smoothstep(.05, .75, spread))) / 2.5;
+    float skin = min(big, small);                                             // 膜的厚度
+    float edge = max(fwidth(skin), .002);
+    float on = smoothstep(-edge, edge, skin) * smoothstep(.16, .34, spread);
+
+    // 珍珠色：長春花藍、薰衣草紫、粉紅，薄的地方透出薄荷綠
+    float tint = f * 1.5 + s.y * .9 + skin * 1.2;
+    vec3 pearl = mix(vec3(.36, .38, .80), vec3(.66, .54, .95), smoothstep(.32, .62, s.x));
+    pearl = mix(pearl, vec3(.96, .36, .68), smoothstep(.5, .72, q.y + .25 * (f - .5)));
+    pearl = mix(pearl, vec3(.45, .88, .86), smoothstep(.62, .8, fract(tint)) * (1. - smoothstep(.8, .98, fract(tint))) * .6);
+    pearl = mix(pearl, vec3(1., .50, .78), exp(-max(skin, 0.) * 26.) * smoothstep(.35, .65, lo.y) * .75);   // 邊緣暈成粉紅
+    pearl = mix(pearl, vec3(.93, .88, 1.), smoothstep(.72, .98, vein) * .55);
+
+    float bulge = smoothstep(0., .075, skin) + .16 * f;   // 邊緣薄、中間鼓，做出濕黏的立體感
+    vec3 m = normalize(vec3(-dFdx(bulge) * unit * .006, -dFdy(bulge) * unit * .006, 1.));
+    float gloss = pow(max(dot(m, normalize(vec3(-.4, .6, .7))), 0.), 28.);
+    float shade = .5 + .52 * max(dot(m, normalize(vec3(-.4, .6, .55))), 0.);
+    shade = mix(.86, shade, smoothstep(.0, .035, skin));   // 最邊緣不打光，避免鋸齒
+    float rim = exp(-abs(skin) * 75.), halo = exp(-max(-skin, 0.) * 16.) * (1. - on);
+
+    vec3 dark = vec3(.027, .024, .059) + vec3(.05, .035, .11) * smoothstep(.1, .8, spread) * f * 2.;
+    vec3 fringe = .6 + .4 * cos(6.2832 * (tint * 1.3 + vec3(.0, .33, .67)));   // 洞緣的彩色光圈
+    float strong = smoothstep(.14, .42, spread);
+    col = dark + fringe * halo * .2 * strong + vec3(1., .9, .55) * smoothstep(.05, .5, -skin) * smoothstep(.45, .9, spread) * .10;
+    col = mix(col, pearl * shade, on * mix(.45, .95, strong));
+    col += (mix(fringe, vec3(1.), .45) * rim * .7 + gloss * smoothstep(.008, .04, skin) * .3) * strong;
+  }
+  color = vec4(col, 1.);
+}`;
+  let layout = "main", look = 0, last = 0, uniforms = null, quality = matchMedia("(pointer: coarse)").matches ? .7 : 1, slow = 0;   // 手機先用較低的解析度
+
+  if (gl) {
+    const program = gl.createProgram();
+    for (const [type, source] of [[gl.VERTEX_SHADER, "#version 300 es\nin vec2 at; void main() { gl_Position = vec4(at, 0, 1); }"], [gl.FRAGMENT_SHADER, SHADER]]) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source); gl.compileShader(shader); gl.attachShader(program, shader);
+    }
+    gl.bindAttribLocation(program, 0, "at"); gl.linkProgram(program);
+    if (gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      gl.useProgram(program);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      uniforms = { size: gl.getUniformLocation(program, "size"), time: gl.getUniformLocation(program, "time"), look: gl.getUniformLocation(program, "look"), pools: gl.getUniformLocation(program, "pools") };
+    } else console.error(gl.getProgramInfoLog(program), gl.getShaderInfoLog(gl.getAttachedShaders(program)[1]));
+  }
+  if (!uniforms) { canvas.hidden = true; return { use() {}, look() {} }; }  // 瀏覽器不支援 WebGL 時就維持純深色背景
+
+  function draw(seconds) {
+    gl.uniform2f(uniforms.size, canvas.width, canvas.height);
+    gl.uniform1f(uniforms.time, seconds + 120);
+    gl.uniform1i(uniforms.look, look);
+    gl.uniform3fv(uniforms.pools, POOLS[layout]);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  function restart() {
+    const scale = Math.min(1, 1500 / Math.max(innerWidth, innerHeight)) * quality;  // 流體本來就柔和，降低解析度省電
+    canvas.width = Math.round(innerWidth * scale); canvas.height = Math.round(innerHeight * scale);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    draw(still.matches ? 0 : performance.now() / 1000);
+  }
+  function frame(now) {
+    if (still.matches) return;
+    if (now - last >= 32) {  // 約每秒 30 格
+      slow = now - last > 55 && now - last < 1000 ? slow + 1 : Math.max(0, slow - 1);
+      if (slow > 12 && quality > .4) { quality *= .7; slow = 0; restart(); }  // 電腦跑不順就自動降低解析度
+      draw(now / 1000); last = now;
+    }
+    requestAnimationFrame(frame);
+  }
+  let timer, width = innerWidth;
+  addEventListener("resize", () => { if (onlyHeight(width)) return; width = innerWidth; clearTimeout(timer); timer = setTimeout(restart, 120); });
+  still.addEventListener("change", () => { restart(); requestAnimationFrame(frame); });
+  restart();
+  requestAnimationFrame(frame);
+  return {
+    use(name) { if (name !== layout) { layout = name; restart(); } },
+    look(index) { look = index; restart(); },
+  };
+})();
+
+// ── 每種風格專屬的小東西 ──────────────────────────────
+// 畫在 #life 這層透明畫布上，不會擋住滑鼠。front：true 畫在內容前面，false 畫在內容後面。
+const life = (() => {
+  const canvas = $("life"), ctx = canvas.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)");
+  const TAU = Math.PI * 2, rand = (a, b) => a + Math.random() * (b - a);
+  const mouse = { x: -999, y: -999, seen: 0 };
+  let w = 0, h = 0, scene = null, last = 0;
+  const near = (x, y, r) => Math.hypot(mouse.x - x, mouse.y - y) < r;
+
+  // 暗夜油彩：飄浮的細碎光屑
+  const sparks = () => {
+    const specks = Array.from({ length: w < 700 ? 14 : 34 }, () => ({ x: Math.random(), y: Math.random(), a: rand(0, TAU), v: rand(.004, .014), l: rand(2, 7) }));
+    return {
+      front: false,
+      draw(t) {
+        for (const s of specks) {
+          const x = ((s.x + t * s.v) % 1) * w, y = ((s.y + t * s.v * .5) % 1) * h, a = .25 + .45 * Math.max(0, Math.sin(t + s.a * 3));
+          ctx.strokeStyle = `rgb(240 230 255 / ${a})`; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(s.a) * s.l, y + Math.sin(s.a) * s.l); ctx.stroke();
+        }
+      },
+    };
+  };
+
+  // 午後日光：像素小動物。每個字母是一格顏色，外框會自動加上
+  const SPRITES = {
+    chicken: { speed: 16, colors: { w: "#fffaf0", s: "#ecd9c0", r: "#e2574c", y: "#f5a93b", k: "#4a2c2a", o: "#e8963a" }, body: [
+      "..........rr..", ".........rrr..", ".........www..", "w.......wwkwy.", "ww......wwwwyy", "www....wwwwrr.", "wwwwwwwwwwwr..", ".wwwsssswwww..", ".wwwwssswwww..", "..wwwwwwwww...", "...wwwwwww...."],
+      legs: [["....o...o.....", "....oo..oo...."], [".....o.o......", ".....oooo....."]] },
+    cow: { speed: 9, colors: { w: "#fff6ec", b: "#8a5a4a", h: "#d9b98a", k: "#4a2c2a", p: "#f4a6a0", t: "#8a5a4a" }, body: [
+      "..............h..h..", "..............hwwh..", ".............bwwwwb.", "t.wwwwwwwwwwwwwwkww.", "twwbbbwwwwbbwwwwwwpp", "twbbbbbwwbbbbwwwwppp", "twwbbbwwwbbbwwwwwwpp", "t.wwwwwwwwwwwwww....", "..wwwwwwwwwwwww.....", "..wwwwwwppwwwww....."],
+      legs: [["..ww.ww....ww.ww....", "..ww.ww....ww.ww....", "..bb.bb....bb.bb...."], ["...ww.ww..ww.ww.....", "...ww.ww..ww.ww.....", "...bb.bb..bb.bb....."]] },
+    bunny: { speed: 26, hop: 5, colors: { w: "#e9c9a4", l: "#fff3e2", p: "#f2a29b", k: "#4a2c2a" }, body: [
+      ".......w.w...", ".......wpwp..", ".......wpwp..", ".......wwww..", "......wwwwww.", "......wwwkwwp", "..wwwwwwwwww.", "lwwwwwwwwwl..", "llwwwwwwwwl..", ".wwwwwwwwll.."],
+      legs: [["..www...ww..."], [".www.....www."]] },
+    duck: { speed: 14, colors: { y: "#ffd766", s: "#f0b944", k: "#4a2c2a", o: "#ef8b3a" }, body: [
+      "......yyy..", ".....yyyyy.", ".....yykyoo", "y....yyyyo.", "yyyyyyyyy..", "yyyssssyy..", ".yyysssyy..", "..yyyyyy..."],
+      legs: [["...o..o...."], ["....oo....."]] },
+  };
+  const HEART = [".rr.rr.", "rrrrrrr", "rrrrrrr", ".rrrrr.", "..rrr..", "...r..."];
+  function bake(rows, colors) {
+    const W = Math.max(...rows.map(r => r.length)) + 2, H = rows.length + 2, c = el("canvas", { width: W, height: H }), g = c.getContext("2d");
+    const at = (x, y) => colors[rows[y]?.[x]];
+    for (let y = -1; y <= rows.length; y++) for (let x = -1; x < W - 1; x++) {
+      const edge = at(x - 1, y) || at(x + 1, y) || at(x, y - 1) || at(x, y + 1);
+      g.fillStyle = at(x, y) ?? (edge ? "#7a4a45" : "transparent");
+      g.fillRect(x + 1, y + 1, 1, 1);
+    }
+    return c;
+  }
+  const PX = 3, GROUND = 30;
+  const OBSTACLES = {
+    fence: { colors: { w: "#c98f5e", d: "#a86f45" }, body: [".w....w..", "wwwwwwwww", "dw.dddw.d", ".w....w..", "wwwwwwwww", "dw.dddw.d", ".w....w..", ".d....d.."] },
+    pumpkin: { colors: { o: "#f39a3d", d: "#d9792a", g: "#6fa76c", y: "#ffc26b" }, body: ["....g.....", "...gg.....", ".oodoodoo.", "oydoodoodo", "oydoodoodo", "ooddoddodo", ".oodoodoo."] },
+    stump: { colors: { l: "#e8c79a", r: "#c79a6b", b: "#8d5f41", d: "#734a33" }, body: [".llllllll.", "llrrrrllll", ".llllllll.", "bbdbbbdbbb", "bbdbbbdbbb", "bbbbdbbbdb", "bdbbbbbbbbd"] },
+    hay: { colors: { y: "#f0cf6a", d: "#d3a944", r: "#b5653f" }, body: [".yyyryyyyryy.", "yydyryydyrydy", "yyyyrdyyyryyy", "dyydryyydrydy", "yyyyryydyryyy", "yydyryyyyrydy", "yyyyrydyyryyy", "dyydryyyyrdyy", ".yyyryydyryy."] },
+  };
+  const CROW = { colors: { k: "#5a5470", l: "#7d7698", y: "#f5a93b", w: "#fff" }, frames: [
+    ["......kk.....", ".....kkl.....", "..kkkkll.....", "yykwkkkkkkkk.", "..kkkkkkkkkkk", ".....kkkkk..."],
+    ["..kkk........", "yykwkkkkkkkk.", "..kkkkllkkkkk", ".....kklkk...", "......kll....", ".......kk...."]] };
+  const RUNNERS = { bunny: ["兔子", 735], chicken: ["雞", 705], duck: ["小鴨", 690], cow: ["乳牛", 700] };   // 名字、跳躍力
+
+  const meadow = () => {
+    const art = {}, props = {}, crow = CROW.frames.map(f => bake(f, CROW.colors)), box = $("run"), TOP = 190;
+    for (const [name, s] of Object.entries(SPRITES)) art[name] = s.legs.map(l => bake([...s.body, ...l], s.colors));
+    for (const [name, o] of Object.entries(OBSTACLES)) props[name] = bake(o.body, o.colors);
+    const heart = bake(HEART, { r: "#f0687c" });
+    const cast = [["cow", 1], ["chicken", 1], ["bunny", 1], ["duck", 1], ["chicken", .75], ["duck", .7], ["duck", .7]].slice(0, w < 700 ? 4 : 7);
+    const herd = cast.map(([kind, size], i) => ({ kind, size, x: w * (i + .5) / cast.length, dir: Math.random() < .5 ? -1 : 1, walking: true, until: rand(2, 7), love: 0 }));
+    // 草地先畫好一次，左右兩端可以無縫接起來
+    const grass = el("canvas", { width: Math.ceil(w / PX) + 1, height: 16 }), g = grass.getContext("2d"), wave = n => TAU * Math.max(1, Math.round(grass.width * n / TAU)) / grass.width;
+    const slow = wave(.047), quick = wave(.13);
+    for (let x = 0; x < grass.width; x++) {
+      const top = 5 + Math.round(Math.sin(x * quick) + Math.sin(x * slow) * 1.4);
+      g.fillStyle = "#b9dca0"; g.fillRect(x, top, 1, 16);
+      g.fillStyle = "#9ccb8b"; g.fillRect(x, top + 2 + (x * 7 % 3), 1, 16);
+      g.fillStyle = "#82b67c"; g.fillRect(x, top + 6 + (x * 5 % 2), 1, 16);
+      if (x * 13 % 11 === 0) { g.fillStyle = "#9ccb8b"; g.fillRect(x, top - 2, 1, 2); g.fillRect(x + 1, top - 1, 1, 1); }
+      if (x * 17 % 41 === 0) { g.fillStyle = ["#ff9db0", "#fff", "#c9a7f0"][x % 3]; g.fillRect(x - 1, top - 2, 3, 1); g.fillRect(x, top - 3, 1, 3); g.fillStyle = "#ffd24d"; g.fillRect(x, top - 2, 1, 1); }
+    }
+    const veil = (height, solid) => {   // 動物後面墊一層淡淡的晨霧，才不會跟捲過去的文字混在一起
+      const m = ctx.createLinearGradient(0, h - height, 0, h - 40);
+      m.addColorStop(0, "rgb(255 249 244 / 0)"); m.addColorStop(solid ? .16 : .55, `rgb(255 249 244 / ${solid ? .97 : .88})`); m.addColorStop(1, "rgb(255 249 244 / .97)");
+      return m;
+    };
+    const mist = veil(104, false), sky = veil(TOP, true);
+    const sprite = (img, x, y, W, H, dir = 1) => { ctx.save(); ctx.translate(Math.round(x), Math.round(y)); ctx.scale(dir, 1); ctx.drawImage(img, -W / 2, 0, W, H); ctx.restore(); };
+
+    // ── 跑酷小遊戲 ──  mode：idle 散步、run 進行中、pause 暫停、over 撞到了
+    let mode = "idle", run = null, best = 0;
+    try { best = Number(localStorage.getItem("backlog-run")) || 0; } catch {}
+    const button = (className, label, onClick, ...kids) => { const b = el("button", { type: "button", className, ariaLabel: label }, ...kids); b.addEventListener("click", e => { e.stopPropagation(); onClick(); }); return b; };
+    const face = kind => { const c = el("canvas", { width: art[kind][0].width, height: art[kind][0].height }); c.getContext("2d").drawImage(art[kind][0], 0, 0); return c; };
+    function menu(open) {
+      mode = "idle"; run = null; box.className = open ? "open" : "";
+      if (still.matches) requestAnimationFrame(() => paint(0));
+      box.replaceChildren(...(open
+        ? [el("span", { textContent: "選一隻出發" }), ...Object.entries(RUNNERS).map(([kind, [name]]) => button("animal", `用${name}開始玩`, () => begin(kind), face(kind), el("small", { textContent: name }))), button("link", "關閉", () => menu(false), "關閉")]
+        : [button("go", "開始跑酷小遊戲", () => { menu(true); box.querySelector(".animal").focus(); }, "玩小遊戲")]));
+    }
+    function begin(kind) {
+      run = { kind, y: 0, vy: 0, duck: false, speed: 300, far: 0, next: 420, things: [], dust: 0 };
+      box.className = "playing"; box.focus({ preventScroll: true }); mode = "run"; box.replaceChildren(); wake();   // 先移焦點再清按鈕，才不會被當成離開遊戲
+    }
+    function stop(text, ...buttons) { box.replaceChildren(el("b", { textContent: text }), ...buttons); }
+    function pause() { if (mode === "run") { mode = "pause"; run.duck = false; stop("已暫停", button("go", "繼續", resume, "繼續"), button("link", "結束遊戲", () => menu(false), "結束")); } }
+    function resume() { box.focus({ preventScroll: true }); mode = "run"; box.replaceChildren(); wake(); }
+    function crash() {
+      const score = Math.floor(run.far / 10), record = score > best;
+      if (record) { best = score; try { localStorage.setItem("backlog-run", String(best)); } catch {} }
+      mode = "over"; run.ended = performance.now();
+      stop(record ? `新紀錄 ${score} 分！` : `撞到了，${score} 分`, button("go", "再玩一次", () => begin(run.kind), "再玩一次"), button("link", "換一隻動物", () => { menu(true); box.querySelector(".animal").focus(); }, "換動物"), button("link", "結束遊戲", () => menu(false), "結束"));
+    }
+    function jump() {
+      if (mode === "run" && run.y === 0) { run.vy = RUNNERS[run.kind][1]; run.y = .01; run.duck = false; }
+      else if (mode === "pause") resume();
+      else if (mode === "over" && performance.now() - run.ended > 450) begin(run.kind);   // 剛撞到時多按的那一下不算
+    }
+    // 只有焦點在遊戲上才收按鍵；在別的地方打字、捲動都不受影響
+    box.onkeydown = e => {
+      if (e.key === "Escape" && (mode !== "idle" || box.className)) { menu(false); box.querySelector("button").focus(); return; }
+      if (mode === "idle" || e.target !== box) return;
+      if (e.key === " " || e.key === "ArrowUp") { e.preventDefault(); if (!e.repeat) jump(); }
+      if (e.key === "ArrowDown") { e.preventDefault(); if (mode === "run") { run.duck = true; if (run.y > 0) run.vy = Math.min(run.vy, -500); } }
+    };
+    box.onkeyup = e => { if (e.key === "ArrowDown" && run) run.duck = false; };
+    box.onpointerdown = e => { if (e.target === box && mode !== "idle") { e.preventDefault(); box.focus({ preventScroll: true }); if (mode === "pause") resume(); else jump(); } };
+    const off = new AbortController();
+    box.addEventListener("focusout", e => { if (!box.contains(e.relatedTarget)) pause(); }, { signal: off.signal });
+    menu(false);
+
+    function play(t, dt) {
+      const [, power] = RUNNERS[run.kind], floor = h - GROUND + PX + 4, x = Math.max(70, Math.min(w * .16, 190));
+      if (mode === "run") {
+        run.speed = Math.min(720, run.speed + 7 * dt); run.far += run.speed * dt;
+        if (run.y > 0) { run.vy -= 2400 * dt; run.y = Math.max(0, run.y + run.vy * dt); if (run.y === 0) run.vy = 0; }
+        run.next -= run.speed * dt;
+        if (run.next <= 0) {
+          const kinds = Object.keys(props), bird = run.far > 2500 && Math.random() < .28;
+          run.things.push(bird ? { bird: true, x: w + 40, lift: Math.random() < .5 ? 20 : 4 } : { kind: kinds[Math.floor(Math.random() * kinds.length)], x: w + 40, lift: 0 });
+          run.next = run.speed * rand(1, 1.75);
+        }
+        for (const o of run.things) o.x -= run.speed * (o.bird ? 1.06 : 1) * dt;
+        run.things = run.things.filter(o => o.x > -60);
+      }
+      ctx.fillStyle = sky; ctx.fillRect(0, h - TOP, w, TOP);
+      const shift = Math.floor(run.far / PX) * PX % (grass.width * PX);
+      for (const at of [-shift, grass.width * PX - shift]) ctx.drawImage(grass, at, h - 16 * PX, grass.width * PX, 16 * PX);
+      const img = art[run.kind][mode === "run" && run.y === 0 ? Math.floor(run.far / 26) % 2 : 0], W = img.width * PX, full = img.height * PX, H = run.duck ? full * .58 : full, y = floor - H - run.y;
+      const me = { l: x - W * .32, r: x + W * .32, t: y + H * .14, b: y + H * .94 };
+      for (const o of run.things) {
+        const pic = o.bird ? crow[Math.floor(t * 7) % 2] : props[o.kind], OW = pic.width * PX, OH = pic.height * PX, oy = floor - OH - o.lift;
+        sprite(pic, o.x, oy, OW, OH);
+        if (mode === "run" && me.r > o.x - OW * .38 && me.l < o.x + OW * .38 && me.b > oy + OH * .16 && me.t < oy + OH * .86) crash();
+      }
+      sprite(img, x, y, W, H);
+      ctx.fillStyle = "#5d4c67"; ctx.font = "600 15px ui-monospace, Menlo, monospace"; ctx.textAlign = "right";
+      ctx.fillText(`最高 ${String(best).padStart(4, "0")}　${String(Math.floor(run.far / 10)).padStart(4, "0")}`, w - 20, h - TOP + 48);
+      if (mode === "run" && run.far < 1500) { ctx.textAlign = "center"; ctx.font = `500 14px ${getComputedStyle(document.body).fontFamily}`; ctx.fillText(w < 700 ? "點一下就跳" : "空白鍵或 ↑ 跳，↓ 蹲下，Esc 結束", w / 2, h - TOP + 48); }
+    }
+    return {
+      front: true,
+      busy: () => mode === "run",
+      end() { off.abort(); box.onkeydown = box.onkeyup = box.onpointerdown = null; box.replaceChildren(); box.className = ""; },
+      draw(t, dt) {
+        ctx.imageSmoothingEnabled = false;
+        if (run) return play(t, dt);
+        ctx.fillStyle = mist; ctx.fillRect(0, h - 104, w, 104);
+        ctx.drawImage(grass, 0, h - 16 * PX, grass.width * PX, 16 * PX);
+        for (const a of herd) {
+          const s = SPRITES[a.kind], px = PX * a.size;
+          if (t > a.until) { a.walking = !a.walking; a.until = t + (a.walking ? rand(3, 9) : rand(1.5, 5)); if (a.walking && Math.random() < .45) a.dir *= -1; }
+          if (a.x < 40) a.dir = 1; else if (a.x > w - 40) a.dir = -1;
+          if (a.walking) a.x += a.dir * s.speed * dt;
+          const step = a.walking ? Math.floor(t * s.speed * .32) % 2 : 0, img = art[a.kind][step];
+          const lift = a.walking && s.hop ? Math.abs(Math.sin(t * 7)) * s.hop : a.walking ? step * px * .4 : 0;
+          const W = img.width * px, H = img.height * px, y = h - GROUND + px + 4 - H - lift;
+          if (near(a.x, y + H / 2, 60)) a.love = t + 1.2;
+          sprite(img, a.x, y, W, H, a.dir);
+          if (a.love > t) { ctx.globalAlpha = Math.min(1, (a.love - t) * 2); ctx.drawImage(heart, Math.round(a.x - 9), Math.round(y - 20 - (1.2 - a.love + t) * 8), heart.width * 2, heart.height * 2); ctx.globalAlpha = 1; }
+        }
+      },
+    };
+  };
+
+  // 森夜鎏金：本體發光的蝴蝶翅膀小精靈，會飛出畫面，再從別的地方飛回來
+  const fairies = () => {
+    const tones = [["205 244 255", "120 200 255"], ["255 236 180", "240 180 80"], ["255 208 234", "240 120 190"], ["208 255 220", "90 220 150"]].slice(0, w < 700 ? 2 : 4);
+    // 翅膀先畫成模糊的光（用陰影當柔焦），沒有輪廓線
+    const S = 4, SIDE = 40 * S;
+    const softWing = ([light, deep]) => {
+      const c = el("canvas", { width: SIDE, height: SIDE }), q = c.getContext("2d"), u = 13 * S;
+      const shape = (len, wide, drop) => { q.beginPath(); q.moveTo(0, 0); q.bezierCurveTo(wide * .3, -len * .9 + drop, wide * 1.15, -len + drop, wide, -len * .25 + drop); q.bezierCurveTo(wide * .9, len * .15 + drop, wide * .35, len * .2 + drop * .6, 0, 0); q.fill(); };
+      for (const [blur, color, k] of [[7 * S, `rgb(${deep} / .75)`, 1], [3.2 * S, `rgb(${light} / .5)`, .86], [2.4 * S, "rgb(255 255 255 / .3)", .45]]) {
+        q.save(); q.shadowColor = color; q.shadowBlur = blur; q.shadowOffsetX = SIDE * 2; q.fillStyle = "#000";   // 本體畫在畫布外，只留下暈開的影子
+        q.translate(-SIDE * 2 + 8 * S, SIDE * .56); q.scale(k, k);
+        shape(u * 1.6, u * 1.55, 0); q.rotate(.95); shape(u * .95, u * 1.05, u * .5); q.restore();
+      }
+      return c;
+    };
+    const all = tones.map((tone, i) => ({ tone, wing: softWing(tone), x: rand(.1, .9) * w, y: rand(.15, .8) * h, vx: 0, vy: 0, tx: rand(0, w), ty: rand(0, h), until: 0, size: 1.15 - i * .1, beat: rand(0, 6) }));
+    const dust = [], flies = Array.from({ length: w < 700 ? 10 : 24 }, () => ({ x: Math.random(), y: Math.random(), p: rand(0, TAU) }));
+    const edge = far => { const side = Math.floor(rand(0, 4)); return [side === 0 ? -far : side === 1 ? w + far : rand(0, w), side === 2 ? -far : side === 3 ? h + far : rand(0, h)]; };
+    const glow = (x, y, r, stops) => { const o = ctx.createRadialGradient(x, y, 0, x, y, r); for (const [at, color] of stops) o.addColorStop(at, color); ctx.fillStyle = o; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); };
+    return {
+      front: true,
+      draw(t, dt) {
+        ctx.globalCompositeOperation = "lighter";
+        for (const f of flies) {
+          const x = (f.x * w + Math.sin(t * .2 + f.p) * 40), y = (f.y * h + Math.cos(t * .17 + f.p * 2) * 30), a = Math.max(0, Math.sin(t * .8 + f.p * 3));
+          ctx.fillStyle = `rgb(240 205 120 / ${a * .55})`; ctx.beginPath(); ctx.arc(x, y, 1.4, 0, TAU); ctx.fill();
+        }
+        for (const [i, f] of all.entries()) {
+          const out = f.x < -60 || f.x > w + 60 || f.y < -60 || f.y > h + 60;
+          if (out && !f.away) { f.away = true; f.until = t + rand(.8, 3.5); }         // 飛出去了，在外面待一下
+          if (t > f.until) {
+            if (f.away) { [f.x, f.y] = edge(55); f.vx = f.vy = 0; f.away = false; }   // 從另一個邊緣回來
+            f.until = t + rand(3, 6.5);
+            [f.tx, f.ty] = !out && Math.random() < .38 ? edge(320) : [rand(.06, .94) * w, rand(.1, .88) * h];
+          }
+          if (f.away) continue;
+          // 第一隻會被滑鼠吸引，但不會貼上來
+          const follow = i === 0 && t - mouse.seen < 4 && mouse.x > 0, tx = follow ? mouse.x + Math.cos(t * 1.1) * 74 : f.tx, ty = follow ? mouse.y + Math.sin(t * 1.4) * 58 : f.ty;
+          f.vx += ((tx - f.x) * .35 - f.vx * .9) * dt; f.vy += ((ty - f.y) * .35 - f.vy * .9) * dt;
+          f.x += f.vx * dt; f.y += (f.vy + Math.sin(t * 2.6 + f.beat) * 16) * dt;
+          if (Math.random() < dt * 14) dust.push({ x: f.x, y: f.y + 4, vy: rand(6, 20), born: t, tone: f.tone[0] });
+          const flap = .32 + .68 * Math.abs(Math.sin(t * 9 + f.beat)), pulse = 1 + Math.sin(t * 2.2 + f.beat) * .12, [light, deep] = f.tone;
+          glow(f.x, f.y, 62 * f.size * pulse, [[0, `rgb(${deep} / .42)`], [.35, `rgb(${deep} / .16)`], [1, `rgb(${deep} / 0)`]]);
+          ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(Math.max(-.5, Math.min(.5, f.vx * .004))); ctx.scale(f.size, f.size);
+          for (const side of [-1, 1]) { ctx.save(); ctx.scale(side * flap, 1); ctx.drawImage(f.wing, -10, -50 * .56, 50, 50); ctx.restore(); }
+          ctx.restore();
+          glow(f.x, f.y, 15 * f.size * pulse, [[0, "rgb(255 255 255 / 1)"], [.22, `rgb(255 255 255 / .85)`], [.5, `rgb(${light} / .38)`], [1, `rgb(${light} / 0)`]]);
+        }
+        while (dust.length && t - dust[0].born > 1.6) dust.shift();
+        for (const d of dust) {
+          const age = (t - d.born) / 1.6;
+          glow(d.x + Math.sin(age * 5 + d.x) * 4, d.y + d.vy * age * 1.6, 4 * (1 - age * .5), [[0, `rgb(${d.tone} / ${.9 * (1 - age)})`], [1, `rgb(${d.tone} / 0)`]]);
+        }
+        ctx.globalCompositeOperation = "source-over";
+      },
+    };
+  };
+
+  // 藍圖：慢慢轉動的線框立體，加上跟著滑鼠的十字基準線和座標
+  const drafting = () => {
+    const G = (1 + Math.sqrt(5)) / 2;
+    const SOLIDS = {
+      cube: [-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => [x, y, z]))),
+      octa: [[1.5, 0, 0], [-1.5, 0, 0], [0, 1.5, 0], [0, -1.5, 0], [0, 0, 1.5], [0, 0, -1.5]],
+      icosa: [-1, 1].flatMap(a => [-G, G].flatMap(b => [[0, a, b], [a, b, 0], [b, 0, a]])),
+    };
+    const solid = (name, x, y, r, t) => {
+      const v = SOLIDS[name], len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+      const edge = Math.min(...v.slice(1).map(p => len(v[0], p))) * 1.01, big = Math.hypot(...v[0]);
+      const p = v.map(([a, b, c]) => {
+        const x1 = a * Math.cos(t) - c * Math.sin(t), z1 = a * Math.sin(t) + c * Math.cos(t), k = .45 + Math.sin(t * .4) * .15;
+        return [x + x1 / big * r, y + (b * Math.cos(k) - z1 * Math.sin(k)) / big * r, b * Math.sin(k) + z1 * Math.cos(k)];
+      });
+      ctx.fillStyle = "rgb(21 57 180 / .82)"; ctx.beginPath(); ctx.arc(x, y, r * 1.12, 0, TAU); ctx.fill();   // 遮掉後面的等高線
+      for (let i = 0; i < v.length; i++) for (let j = i + 1; j < v.length; j++) if (len(v[i], v[j]) < edge) {
+        const back = p[i][2] + p[j][2] < 0;
+        ctx.setLineDash(back ? [4, 5] : []); ctx.strokeStyle = `rgb(255 255 255 / ${back ? .4 : .95})`; ctx.lineWidth = back ? 1 : 1.6;
+        ctx.beginPath(); ctx.moveTo(p[i][0], p[i][1]); ctx.lineTo(p[j][0], p[j][1]); ctx.stroke();
+      }
+      // 外接圓、中心線和尺寸線
+      ctx.strokeStyle = "rgb(255 255 255 / .5)"; ctx.lineWidth = 1; ctx.setLineDash([10, 4, 2, 4]);
+      ctx.beginPath(); ctx.arc(x, y, r * 1.12, 0, TAU); ctx.moveTo(x - r * 1.35, y); ctx.lineTo(x + r * 1.35, y); ctx.moveTo(x, y - r * 1.25); ctx.lineTo(x, y + r * 1.25); ctx.stroke();
+      ctx.setLineDash([]);
+      const d = y + r * 1.42; ctx.beginPath(); ctx.moveTo(x - r, d); ctx.lineTo(x + r, d); ctx.moveTo(x - r, d - 5); ctx.lineTo(x - r, d + 5); ctx.moveTo(x + r, d - 5); ctx.lineTo(x + r, d + 5); ctx.stroke();
+      ctx.fillStyle = "rgb(255 255 255 / .8)"; ctx.textAlign = "center"; ctx.fillText(`Ø ${Math.round(r * 2)}`, x, d + 15);
+    };
+    return {
+      front: false,
+      draw(t) {
+        ctx.font = "11px ui-monospace, Menlo, monospace";
+        const small = w < 700, r = small ? 38 : 74;
+        solid("icosa", w - r * (small ? 1.5 : 2.3), small ? 150 : 178, r, t * .22);
+        if (!small) { solid("cube", w * .045 + 20, h * .72, 46, -t * .18); solid("octa", w * .965 - 14, h * .8, 42, t * .2); }
+        if (mouse.x < 0 || still.matches) return;
+        ctx.strokeStyle = "rgb(255 176 114 / .75)"; ctx.lineWidth = 1; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(0, mouse.y + .5); ctx.lineTo(w, mouse.y + .5); ctx.moveTo(mouse.x + .5, 0); ctx.lineTo(mouse.x + .5, h); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = "rgb(255 200 155)"; ctx.textAlign = "left"; ctx.fillText(`x ${Math.round(mouse.x)}  y ${Math.round(mouse.y)}`, mouse.x + 12, mouse.y - 8);
+      },
+    };
+  };
+
+  // 霧中暗房：黑暗裡睜開的眼睛，燈光（滑鼠）一靠近就閉上
+  const eyes = () => {
+    const fresh = t => ({ x: rand(.02, .98) * w, y: rand(.08, .95) * h, size: rand(5, 11), gap: rand(1.9, 2.5), born: t + rand(0, 5), life: rand(5, 11), blink: rand(1.5, 4), shut: 0 });
+    const all = Array.from({ length: w < 700 ? 5 : 11 }, () => fresh(-4));
+    return {
+      front: false,
+      draw(t, dt) {
+        if (mouse.x > 0 && !still.matches) {
+          const flicker = .13 + Math.sin(t * 11) * .006 + Math.sin(t * 3.7) * .01, lamp = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 300);
+          lamp.addColorStop(0, `rgb(255 225 195 / ${flicker})`); lamp.addColorStop(1, "rgb(255 225 195 / 0)");
+          ctx.fillStyle = lamp; ctx.fillRect(0, 0, w, h);
+        }
+        all.forEach((e, i) => {
+          const age = t - e.born;
+          if (age > e.life) { all[i] = fresh(t); return; }
+          if (age < 0) return;
+          e.shut = Math.max(0, Math.min(1, e.shut + (near(e.x, e.y, 170) ? 6 : -2) * dt));
+          const wink = age % e.blink < .16 ? .1 : 1, open = Math.min(1, age * 1.6, (e.life - age) * 2) * wink * (1 - e.shut);
+          if (open < .04) return;
+          const look = Math.atan2(mouse.y - e.y, mouse.x - e.x), far = mouse.x > 0 ? e.size * .28 : 0;
+          for (const side of [-1, 1]) {
+            const x = e.x + side * e.size * e.gap / 2 * 1.1;
+            ctx.save(); ctx.translate(x, e.y); ctx.rotate(side * .16);
+            ctx.shadowColor = "rgb(255 70 50 / .9)"; ctx.shadowBlur = 14; ctx.fillStyle = "#ff6a52";
+            ctx.beginPath(); ctx.moveTo(-e.size, 0); ctx.quadraticCurveTo(0, -e.size * 1.25 * open, e.size, 0); ctx.quadraticCurveTo(0, e.size * 1.05 * open, -e.size, 0); ctx.fill();
+            ctx.shadowBlur = 0; ctx.fillStyle = "#120303"; ctx.beginPath(); ctx.ellipse(Math.cos(look) * far, Math.sin(look) * far * open, e.size * .17, e.size * .5 * open, 0, 0, TAU); ctx.fill();
+            ctx.restore();
+          }
+        });
+      },
+    };
+  };
+
+  const SCENES = { oil: sparks, sun: meadow, tale: fairies, plan: drafting, fog: eyes };
+  function reset() {
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    w = innerWidth; h = innerHeight; canvas.style.height = `${h}px`; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    scene?.end?.();
+    scene = SCENES[document.documentElement.dataset.theme]?.() ?? null;
+    canvas.classList.toggle("front", Boolean(scene?.front));
+    paint(0);
+  }
+  function paint(dt) { ctx.clearRect(0, 0, w, h); scene?.draw(still.matches && !scene.busy?.() ? 3 : performance.now() / 1000, dt); }
+  let looping = false;
+  function wake() { if (!looping) { looping = true; last = performance.now(); requestAnimationFrame(frame); } }
+  function frame(now) {
+    const busy = scene?.busy?.();
+    if (still.matches && !busy) { looping = false; return; }
+    if (busy || now - last >= 32) { paint(Math.min(.05, Math.max(0, now - last) / 1000)); last = now; }
+    requestAnimationFrame(frame);
+  }
+  let timer;
+  addEventListener("resize", () => { if (onlyHeight(w)) return; clearTimeout(timer); timer = setTimeout(reset, 150); });
+  addEventListener("pointermove", e => { if (e.pointerType === "mouse") { mouse.x = e.clientX; mouse.y = e.clientY; mouse.seen = performance.now() / 1000; } }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", () => { mouse.x = mouse.y = -999; });
+  still.addEventListener("change", () => { reset(); wake(); });
+  wake();
+  return { reset, busy: () => Boolean(scene?.busy?.()) };
+})();
+
+applyTheme(Object.hasOwn(THEMES, today.theme) ? today.theme : "oil");
+(async () => {
+  if (HOSTED) return openHosted();
+  if (window.STEAM_AUTO) await loadFile(`${window.STEAM_AUTO}phone.js`);
+  await readLatest();
+  syncMarks();
+  if (window.STEAM_RAW) return start(fromSteam(window.STEAM_RAW));
+  document.querySelector("nav").hidden = true;
+  show("setup");
+})();
+document.addEventListener("visibilitychange", refresh);
+setInterval(refresh, 6e5);
+</script>
+</body>
+</html>
