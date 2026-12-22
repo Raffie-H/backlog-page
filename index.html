@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" id="tint" content="#0a0812">
 <link rel="apple-touch-icon" href="icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; font-src data:; img-src https://shared.akamai.steamstatic.com https://cdn.cloudflare.steamstatic.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com https://abacus.jasoncameron.dev; font-src data:; img-src https://shared.akamai.steamstatic.com https://cdn.cloudflare.steamstatic.com">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>今天玩什麼</title>
@@ -262,6 +262,7 @@ details.empty { margin: 16px 0; padding: 16px 24px; } details.empty summary { mi
 .owned::after { content: "+"; flex: none; width: 28px; height: 28px; line-height: 26px; text-align: center; font-weight: 700; border: 1px solid var(--line); border-radius: 50%; }
 .owned[aria-pressed="true"] { border-color: var(--accent); }
 .owned[aria-pressed="true"]::after { content: "✓"; color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+.visits { margin: 40px 0 0; text-align: center; font-size: 13px; color: var(--soft); text-shadow: 0 0 6px rgb(var(--halo)), 0 0 14px rgb(var(--halo)); }
 #setup input { flex: 1 1 14rem; min-width: 0; min-height: 44px; padding: 0 18px; font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 999px; }
 </style>
 </head>
@@ -365,7 +366,7 @@ details.empty { margin: 16px 0; padding: 16px 24px; } details.empty summary { mi
     <label>一次適合玩多久<select id="d-length"></select></label>
     <form method="dialog" class="acts"><a class="go" id="d-open">在 Steam 開啟</a><button class="link" id="d-hide" type="button">隱藏這款遊戲</button><button class="chip">關閉</button></form>
   </dialog>
-  <footer><figure class="omen" id="omen"></figure></footer>
+  <footer><figure class="omen" id="omen"></figure><p class="visits" id="visits" hidden></p></footer>
   <div id="run" tabindex="-1" role="group" aria-label="跑酷小遊戲"></div>
 </main>
 
@@ -706,7 +707,27 @@ function importOwned() {
   $("p-note").textContent = `帶入了 ${ownIds.length - before} 款遊戲。${list.length > found.length ? `另外 ${list.length - found.length} 個項目不在清單裡，可能是 DLC、工具或比較少人玩的遊戲。` : ""}`;
 }
 
+// 公開版底部的瀏覽人次，用免費的計數服務 Abacus（https://github.com/JasonLovesDoggo/abacus）。
+// 同一個瀏覽器一天只算一次。有私人連結的瀏覽器，或從設定程式打開的（?demo&me），只看數字、不計入。讀不到就不顯示
+async function countVisit() {
+  const day = dayKey(), query = new URLSearchParams(location.search);
+  if (query.has("me")) { keep("guest-mine", "1"); history.replaceState(null, "", "?demo"); }
+  let hit = !kept("guest-mine") && !readLink(kept("backlog-link")) && kept("guest-counted") !== day;
+  if (hit) { keep("guest-counted", day); hit = kept("guest-counted") === day; }   // 記不住的瀏覽器會每次重複算，乾脆不算
+  try {
+    // 計數器的名稱由網址算出來，每個網站各有一個，名稱裡看不出是誰的
+    const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(location.host + location.pathname.replace(/index\.html$/, "")));
+    const name = [...new Uint8Array(hash)].slice(0, 16).map(b => b.toString(16).padStart(2, "0")).join("");
+    const res = await fetch(`https://abacus.jasoncameron.dev/${hit ? "hit" : "get"}/${name}/visits`, { credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(8000) });
+    const { value } = await res.json();
+    if (!res.ok || !(Number.isInteger(value) && value > 0)) throw new Error("no count");
+    $("visits").textContent = `累計 ${value.toLocaleString("zh-TW")} 人次瀏覽`;
+    $("visits").hidden = false;
+  } catch { if (hit) keep("guest-counted", null); }
+}
+
 async function openHosted() {
+  if (GUEST) countVisit();
   if (GUEST) return ownIds.length ? openGuest("own") : landing();
   const link = drive();
   if (!link) return askForLink("這個網頁需要私人連結", "請用 iPhone 相機掃描 Mac 上的 QR code，或把完整的私人連結貼在這裡。");
